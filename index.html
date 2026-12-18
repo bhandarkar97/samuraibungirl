@@ -78,6 +78,10 @@ pre{white-space:pre-wrap;font:inherit}
 @media (pointer:fine){.cloud,.cloud:active{cursor:none}}
 #tip{position:fixed;pointer-events:none;z-index:20;max-width:none}
 .girl.left{transform:scaleX(-1)}
+.walk,.walk *{touch-action:pan-y}
+.walk{overflow:hidden}
+html,body{overflow-x:clip;max-width:100%}
+.walk .cloud,.walk .step{touch-action:none}
 .step{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column}
 main{flex:1;display:flex;flex-direction:column}
@@ -126,6 +130,30 @@ a.top{display:block;cursor:pointer}
 #ctag{position:fixed;left:0;top:0;z-index:40;pointer-events:none;transform:translate(16px,12px) rotate(-3deg);background:var(--paper);color:var(--ink);border:2.5px solid var(--ink);border-radius:8px 8px 8px 2px;padding:1px 12px;font:1.2rem var(--hand);box-shadow:0 3px 0 var(--ink);white-space:nowrap;animation:wig .8s ease-in-out infinite alternate}
 #ctag::before{content:'';position:absolute;left:-19px;top:-15px;width:20px;height:22px;background:var(--ink);clip-path:polygon(0 0,100% 55%,45% 100%)}
 @keyframes wig{to{rotate:3deg}}
+p.crumb{margin:0 0 8px}
+.room.cover{max-width:720px}
+.cp .sub{font-size:1.5rem;margin:0 0 6px}
+.cp .ph{margin:0}.cp .ph img{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:10px;box-shadow:0 4px 0 var(--ink);background:var(--paper)}
+.cp figcaption{font:1.15rem var(--hand);text-align:center;padding-top:8px}
+.cp .hero{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start;margin:22px 0}
+.cp .hero>.ph{max-width:420px}
+.cp .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:22px;align-items:start;margin:22px 0}
+.cp .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cp .duo{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.cp .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+.cp .sec{font:2rem var(--hand);margin:30px 0 10px}
+.cp .facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.cp .facts span{border:2.5px solid var(--ink);border-radius:8px;background:var(--butter,#f6d98a);padding:4px 12px;font:1rem var(--body)}.cp .facts b{display:block;font:1.4rem var(--hand)}
+.cp .steps{list-style:none;counter-reset:s;display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:8px 0;scrollbar-width:thin}
+.cp .steps li{counter-increment:s;flex:none;border:2.5px solid var(--ink);border-radius:20px;padding:2px 14px 2px 8px;background:var(--paper);font:1.15rem var(--hand);white-space:nowrap}
+.cp .steps li::before{content:counter(s);display:inline-block;width:1.5em;height:1.5em;line-height:1.5em;text-align:center;border-radius:50%;background:var(--coral);border:2px solid var(--ink);margin-right:6px}
+@media (max-width:900px){.cp .grid4{grid-template-columns:1fr 1fr}.cp .hero,.cp .split{grid-template-columns:1fr}.cp .hero>.ph{max-width:100%}}
+@media (max-width:560px){.cp .grid4{grid-template-columns:1fr}.cp .trio{grid-template-columns:1fr 1fr 1fr;gap:8px}}
+.room .stage{position:relative}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:26px 0 8px}
+.card{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border:3px solid var(--ink);border-radius:10px;box-shadow:0 5px 0 var(--ink);overflow:hidden;padding-bottom:12px}
+.card img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 30%;border-bottom:3px solid var(--ink)}
+.card b{display:block;font:1.6rem var(--hand);padding:8px 14px 0}.card span{display:block;padding:0 14px}
+@media (max-width:700px){.room.crop{aspect-ratio:1040/760}.room.crop .stage{width:147.7%;margin:-3.9% 0 0 -24%}.cards{grid-template-columns:1fr}}
 a.crate{text-decoration:none;color:var(--ink)}
 .bigbtn{display:inline-block;background:var(--coral);color:var(--ink);border:2.5px solid var(--ink);border-radius:6px;padding:4px 16px;box-shadow:0 3px 0 var(--ink);text-decoration:none;font:1.2rem var(--hand)}
 </style>
@@ -144,7 +172,7 @@ a.crate{text-decoration:none;color:var(--ink)}
 <a class="spot" href="#mediums" style="left:66.23%;top:24.03%;width:8.55%;height:56.62%" aria-label="Mediums"><span>Mediums</span></a>
 <a class="spot" href="#marukatte" style="left:75.54%;top:25.98%;width:11.56%;height:54.67%" aria-label="Marukatte"><span>Marukatte</span></a>
 </div></div>
-<img id="tip" src="drag.png" alt="" hidden><div class="girl" role="img" aria-label="Samurai Bun Girl walking"></div><p class="hint">Hold an arrow to run that way. Let go to stroll. Drag the clouds too.</p><button class="step play" type="button" id="play">Pause</button><button class="step l" type="button" data-d="-1" aria-label="Walk left, hold to run">&larr;</button><button class="step r" type="button" data-d="1" aria-label="Walk right, hold to run">&rarr;</button></div>
+<img id="tip" src="drag.png" alt="" hidden><div class="girl" role="img" aria-label="Samurai Bun Girl walking"></div><p class="hint">Hold an arrow or swipe to run that way. Let go to stroll. Drag the clouds too.</p><button class="step play" type="button" id="play">Pause</button><button class="step l" type="button" data-d="-1" aria-label="Walk left, hold to run">&larr;</button><button class="step r" type="button" data-d="1" aria-label="Walk right, hold to run">&rarr;</button></div>
 
 </section>
 
@@ -154,9 +182,11 @@ a.crate{text-decoration:none;color:var(--ink)}
 <p><a href="#street">Back to the street</a></p></div></section>
 <section id="p-pixel" hidden><div class="in page">
 <h1><img class="shoplogo" src="logo-pixel.svg" alt="Pixel"></h1>
-<p>My design work, hung on the wall. Point at a frame to open it on Behance.</p>
-<figure class="room" style="position:relative"><img src="room-pixel.webp" width="1536" height="1024" alt="Pixel studio: SBG stands at a desk with a monitor, in front of a wall of six framed project pieces">
-<a class="spot" href="https://www.behance.net/madhurab" target="_blank" rel="noopener" data-tip="Open project 1 on Behance" style="left:34.38%;top:11.33%;width:16.54%;height:18.95%" aria-label="Open project 1 on Behance"><span>x</span></a><a class="spot" href="https://www.behance.net/madhurab" target="_blank" rel="noopener" data-tip="Open project 2 on Behance" style="left:51.30%;top:11.33%;width:12.63%;height:24.80%" aria-label="Open project 2 on Behance"><span>x</span></a><a class="spot" href="https://www.behance.net/madhurab" target="_blank" rel="noopener" data-tip="Open project 3 on Behance" style="left:64.32%;top:11.33%;width:18.49%;height:18.95%" aria-label="Open project 3 on Behance"><span>x</span></a><a class="spot" href="https://www.behance.net/madhurab" target="_blank" rel="noopener" data-tip="Open project 4 on Behance" style="left:34.38%;top:30.66%;width:12.63%;height:23.24%" aria-label="Open project 4 on Behance"><span>x</span></a><a class="spot" href="https://www.behance.net/madhurab" target="_blank" rel="noopener" data-tip="Open project 5 on Behance" style="left:47.40%;top:37.50%;width:16.54%;height:16.99%" aria-label="Open project 5 on Behance"><span>x</span></a><a class="spot" href="https://www.behance.net/madhurab" target="_blank" rel="noopener" data-tip="Open project 6 on Behance" style="left:64.32%;top:30.66%;width:18.49%;height:23.24%" aria-label="Open project 6 on Behance"><span>x</span></a></figure>
+<p>My design work, hung on the wall. Point at a frame to open the project.</p>
+<figure class="room crop"><div class="stage"><img src="room-pixel.webp" width="1536" height="1024" alt="Pixel studio: SBG stands at a desk in front of a wall with two framed projects, an automotive trends study and a beverage coaster design">
+<a class="spot" href="#automotive" data-tip="Open: Automotive trends study" style="left:32.94%;top:12.30%;width:25.26%;height:28.12%" aria-label="Automotive trends study"><span>x</span></a><a class="spot" href="#coasters" data-tip="Open: Beverage coaster design" style="left:59.64%;top:12.89%;width:23.31%;height:25.00%" aria-label="Beverage coaster design"><span>x</span></a></div></figure>
+<div class="cards"><a class="card" href="#automotive"><img src="cover-automotive.webp" width="900" height="650" alt=""><b>Automotive trends</b><span>A study of current trends in the automotive world</span></a>
+<a class="card" href="#coasters"><img src="cp-hero.webp" width="900" height="1015" alt=""><b>Beverage coasters</b><span>Twelve punny coasters for tea, coffee and beer people</span></a></div>
 <p><a class="bigbtn" href="https://www.behance.net/madhurab" target="_blank" rel="noopener">See all projects on Behance</a> &middot; <a href="#street">Back to the street</a></p></div></section>
 <section id="p-bhandarkars" hidden><div class="in page">
 <div class="shop" role="img" aria-label="Bhandarkar's building" style="aspect-ratio:284/349;background-size:908.64% auto;background-position:35.13% 67.37%"></div>
@@ -213,15 +243,45 @@ a.crate{text-decoration:none;color:var(--ink)}
 <div class="board"><h2>Our story</h2><p><span class="todo">Placeholder: how Hooked began and who makes the friends.</span></p></div>
 <div class="board"><h2>Say hello</h2><p><span class="todo">Placeholder: Instagram, email and city.</span></p></div>
 </div><p><a href="#hooked">Back to the yard</a></p></div></section>
+
+<section id="p-automotive" hidden><div class="in page">
+<p class="crumb"><a href="#pixel">&larr; Back to the studio</a></p>
+<h1>A study of current trends in the automotive world</h1>
+<figure class="room cover"><img src="cover-automotive.webp" width="900" height="650" alt="Illustration standing in for the cover: a red car on a road with a rising bar chart"></figure>
+<div class="grid"><div class="board"><h2>About this project</h2><p><span class="todo">Placeholder: add a short description of the study, your role and the tools you used.</span></p></div>
+<div class="board"><h2>See the full project</h2><p>Case study, images and process are on Behance.</p><p><a class="bigbtn" href="https://www.behance.net/gallery/199497223/A-study-of-current-trends-in-the-automotive-world" target="_blank" rel="noopener">Open on Behance</a></p></div></div>
+</div></section>
+<section id="p-coasters" hidden><div class="in page cp">
+<p class="crumb"><a href="#pixel">&larr; Back to the studio</a></p>
+<h1>Beverage themed coaster design</h1><p class="hand sub">A product design project</p>
+<div class="hero"><figure class="ph"><img src="cp-hero.webp" width="900" height="1015" loading="lazy" alt="Four tea coasters, sureTEA, stabiliTEA, graviTEA and parTEA, on a woven rug with paper flowers"></figure>
+<div class="board"><h2>What are coasters?</h2><p>Coasters are little mats you put under your drink to keep your table clean and free from stains.</p>
+<div class="facts"><span><b>3.5 x 3.5"</b>size</span><span><b>Hardwood</b>base</span><span><b>Acrylic</b>finish</span></div></div></div>
+<ol class="steps"><li>Concept</li><li>Design</li><li>Material</li><li>Prototype</li><li>Testing</li><li>Production</li><li>Quality check</li><li>Packaging</li><li>Distribution</li></ol>
+<div class="split"><div class="board"><h2>The concept</h2><p>I started with the idea of creating coasters for three types of drinkers: tea, coffee and beer. This concept guided my design process and helped me decide how many coasters were needed.</p></div>
+<div class="trio"><figure class="ph"><img src="cp-tea.webp" width="900" height="1200" loading="lazy" alt="Tea coasters: sureTEA, stabiliTEA, graviTEA, parTEA"><figcaption>Tea</figcaption></figure><figure class="ph"><img src="cp-kaapi.webp" width="900" height="1200" loading="lazy" alt="Coffee coasters: KAAPI that, KAAPIchino, KAAPI paste, KAAPItain"><figcaption>Coffee</figcaption></figure><figure class="ph"><img src="cp-beer.webp" width="900" height="1200" loading="lazy" alt="Beer coasters: BEER pressure, Do a BEER, BEERbal, BEER hug"><figcaption>Beer</figcaption></figure></div></div>
+<div class="split"><div class="board"><h2>Design creation</h2><p>I built the design around playful puns related to tea, coffee and beer, and began illustrating each coaster to reflect these themes.</p></div>
+<div class="duo"><figure class="ph"><img src="cp-gravitea.webp" width="900" height="1015" loading="lazy" alt="The graviTEA coaster: a tipped glass of tea spilling on the table"><figcaption>graviTEA</figcaption></figure><figure class="ph"><img src="cp-beerpressure.webp" width="900" height="1015" loading="lazy" alt="The BEER pressure coaster: a worried beer mug holding its head"><figcaption>BEER pressure</figcaption></figure></div></div>
+<div class="board"><h2>Material selection and sizing</h2><p>After speaking with vendors about material options and costs, I chose hard wood for its durability and aesthetic appeal, with an acrylic finish to add a sleek look and protect the design.</p><p>I decided on 3.5 x 3.5" for the size and shape, keeping them standard and practical for various types of drinkware.</p></div>
+<h2 class="sec">Styling and testing</h2>
+<div class="grid4"><div class="board"><h2>Prototype</h2><p>I created prototypes by printing my illustrations and applying them to the hardwood material. The acrylic finish was tested to ensure it provided the desired look and protection.</p></div>
+<div class="board"><h2>Testing</h2><p>I tested the prototypes to ensure they effectively protected surfaces and withstood regular use. Any adjustments needed were made based on these tests.</p></div>
+<div class="board"><h2>Production</h2><p>With the final designs and materials chosen, I moved on to mass production, ensuring each coaster was cut to size, illustrated, and finished with acrylic.</p></div>
+<div class="board"><h2>Quality check</h2><p>I conducted a thorough inspection of the final coasters, checking for consistency in design and quality, making sure they met my standards.</p></div></div>
+<h2 class="sec">Packaging and distribution</h2>
+<div class="split"><div class="board"><h2>Packaging</h2><p>For the packaging, I aimed for a minimal yet appealing look, using plain tones to keep it simple and elegant. This helped maintain a clean and modern aesthetic.</p><h2>Distribution</h2><p>Finally, I prepared the coasters for distribution, ensuring they were packaged securely and attractively for sale or gifting.</p></div>
+<div class="trio"><figure class="ph"><img src="cp-pack1.webp" width="900" height="1200" loading="lazy" alt="Coasters wrapped in kraft paper and cotton twine with a round Samurai Bun Girl sticker"></figure><figure class="ph"><img src="cp-pack2.webp" width="900" height="1200" loading="lazy" alt="Two wrapped coaster sets seen from above, one with a cream sticker and one with a teal sticker"></figure><figure class="ph"><img src="cp-pack3.webp" width="900" height="1200" loading="lazy" alt="Wrapped coasters on a wooden table with a small figurine behind them"></figure></div></div>
+<p><a class="bigbtn" href="https://www.behance.net/gallery/199495631/Beverage-Themed-Coaster-Design" target="_blank" rel="noopener">Open on Behance</a> &middot; <a href="#pixel">Back to the studio</a></p>
+</div></section>
 </main>
 
 <script>
-const $=id=>document.getElementById(id), pages=['street','cafe','pixel','bhandarkars','hooked','mediums','marukatte','friends','adopt','about'], hooked=['hooked','friends','adopt','about'];
+const $=id=>document.getElementById(id), pages=['street','cafe','pixel','bhandarkars','hooked','mediums','marukatte','friends','adopt','about','automotive','coasters'], hooked=['hooked','friends','adopt','about'];
 for(let i=1;i<=9;i++)$('crates').insertAdjacentHTML('beforeend',`<a class="crate" href="#adopt" data-n="${i}" data-tip="Adopt this friend"><p>Coming soon</p></a>`);
 function show(){const h=location.hash.slice(1),cur=pages.includes(h)?h:'street';
 
 pages.forEach(p=>$('p-'+p).hidden=p!==cur);
-document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+cur||(hooked.includes(cur)&&a.hash==='#hooked')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+cur||(hooked.includes(cur)&&a.hash==='#hooked')||((cur==='automotive'||cur==='coasters')&&a.hash==='#pixel')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 scrollTo(0,0);const cu=document.querySelector('.tabs a[aria-current]');if(cu)cu.scrollIntoView({inline:'center',block:'nearest'})}
 addEventListener('hashchange',show);show();
 const road=$('road'), walkBox=road.parentNode, first=road.firstElementChild;
@@ -260,13 +320,19 @@ e.preventDefault();if(!e.repeat)steer(d)});
 addEventListener('keyup',e=>{if(keys[e.key])release()});
 addEventListener('blur',release);
 addEventListener('hashchange',release);
-walkBox.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){road.scrollLeft=pos=wrap(road.scrollLeft+e.deltaY);e.preventDefault()}},{passive:false});
+let sw=null;
+walkBox.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||e.target.closest('.cloud,.step'))return;sw={id:e.pointerId,x:e.clientX,y:e.clientY,d:0}});
+walkBox.addEventListener('pointermove',e=>{if(!sw||e.pointerId!==sw.id)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;
+if(Math.abs(dx)<14||Math.abs(dx)<Math.abs(dy))return;const d=dx<0?1:-1;if(d!==sw.d){sw.d=d;steer(d)}});
+const endSwipe=e=>{if(sw&&e.pointerId===sw.id){sw=null;release()}};
+walkBox.addEventListener('pointerup',endSwipe);walkBox.addEventListener('pointercancel',endSwipe);
+walkBox.addEventListener('wheel',e=>{const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(!d)return;road.scrollLeft=pos=wrap(road.scrollLeft+d);e.preventDefault()},{passive:false});
 const tip=$('tip');let dragging=null;
 const slots=[0,1,2,3,4,5].sort(()=>Math.random()-.5);
 const moveTip=e=>{tip.style.left=e.clientX-7+'px';tip.style.top=e.clientY-7+'px'};
 slots.forEach((slot,i)=>{const big=i<3,c=new Image();c.src=big?'cloud-l.png':'cloud-s.png';c.alt='';const back=i===1||i===4;c.className='cloud'+(back?' back':'');c.draggable=false;
 c.style.width=`calc(var(--sh)*${big?.3:.17})`;
-c.style.left=(slot*16+Math.random()*7)+'%';c.style.top=`calc(var(--sh)*${(back?.27+Math.random()*.12:.09+Math.random()*.13).toFixed(3)})`;
+c.style.left=`min(${(slot*16+Math.random()*7).toFixed(1)}%, calc(100% - var(--sh)*${big?.3:.17}))`;c.style.top=`calc(var(--sh)*${(back?.27+Math.random()*.12:.09+Math.random()*.13).toFixed(3)})`;
 let dx,dy;
 const show=(e,src)=>{if(e.pointerType!=='mouse')return;tip.src=src;tip.style.width=src==='drag.png'?'55px':'28px';tip.hidden=false;moveTip(e)};
 c.onpointerenter=e=>{if(!dragging)show(e,'drag.png')};
