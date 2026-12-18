@@ -1,0 +1,292 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Samurai Bun Girl</title>
+<meta name="claude:search" content="Website for the Samurai Bun Girl brand. The home page is an illustrated street where each shop opens a page, including Hooked, an adoption stall for crochet friends.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* One illustrated world, light only: hand-drawn outlines, colours from the yard artwork */
+:root{color-scheme:light;--ink:#1d1712;--sky:#8bd5ea;--grass:#dcd655;--wood:#8a654c;--woodlight:#ebc9a6;--sun:#f9bb3b;--teal:#5695a2;--coral:#e4846a;--paper:#fffaf0;--fence:#c3afbb;--hand:Boy,'Comic Sans MS',cursive;--body:Mb,Boy,'Comic Sans MS',cursive}
+@font-face{font-family:Boy;src:url(boyrun.ttf);font-display:swap}
+@font-face{font-family:Mb;src:url(mbfont.ttf);font-display:swap;unicode-range:U+20,U+21,U+2E,U+3F,U+41-5A,U+61-7A}
+*{box-sizing:border-box}
+body{background:var(--grass);color:var(--ink);font:20px/1.55 var(--body)}
+h1,h2,h3,nav a,button,.hand{font-family:var(--hand);font-weight:400;line-height:1.15}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);margin:0;text-transform:uppercase}
+h2{font-size:1.8rem;margin:0 0 8px}
+nav{background:var(--sky);border-bottom:3px solid var(--ink)}
+.in{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav .in{display:flex;flex-wrap:wrap;gap:10px;padding-block:12px;align-items:center}
+nav strong{font:400 1.6rem var(--hand);margin-right:auto}
+nav a,button{font-size:1.15rem;color:var(--ink);background:var(--woodlight);border:2.5px solid var(--ink);border-radius:6px;padding:5px 14px;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+nav a[aria-current]{background:var(--sun)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px solid var(--teal);outline-offset:2px}
+.scene{position:relative;max-width:1500px;margin:0 auto}
+.scene img{display:block;width:100%;height:auto}
+.spot{position:absolute;border-radius:8px}
+.spot:focus-visible{outline:3px solid var(--teal)}
+.spot span{position:absolute;left:50%;top:100%;transform:translate(-50%,-50%);white-space:nowrap;background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:0 10px;font:1.1rem var(--hand);color:var(--ink);opacity:0;pointer-events:none}
+.spot:hover span,.spot:focus-visible span{opacity:1}
+.hint{text-align:center;padding:18px 16px;margin:0;font:1.35rem var(--hand)}
+.top{background:var(--sky) url(scene.webp) top center/max(100%,900px) auto;aspect-ratio:auto;height:max(84px,9.3vw);border-bottom:3px solid var(--ink)}
+main .page{padding-block:28px 48px}
+.board{background:var(--paper);border:3px solid var(--ink);border-radius:10px;padding:22px;box-shadow:0 5px 0 var(--ink);min-width:0}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));margin-top:24px}
+.crates{display:grid;gap:0;grid-template-columns:repeat(3,1fr);margin-top:24px;border:3px solid var(--ink)}
+.crate{aspect-ratio:1;background:var(--wood);border:clamp(7px,1.6vw,16px) solid #a57c5d;outline:3px solid var(--ink);outline-offset:-1px;display:grid;place-items:center;padding:6px;text-align:center}
+.crate p{margin:0;background:var(--paper);border:2px solid var(--ink);padding:4px 10px;font:clamp(.95rem,2.6vw,1.4rem) var(--hand);transform:rotate(-3deg)}
+ol{padding-left:22px;margin:0;font:1.35rem/1.8 var(--hand)}
+label{display:block;font-weight:700;margin:10px 0 2px}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:2.5px solid var(--ink);border-radius:6px;padding:8px}
+form button{margin-top:16px;background:var(--coral)}
+.cert{background:var(--teal);text-align:center;font:1.6rem var(--hand);align-self:start}
+.cert b{display:block;font-weight:400;font-size:2.4rem;border-bottom:2.5px solid var(--ink);margin:6px 0;overflow-wrap:anywhere}
+.todo{border:2px dashed var(--ink);border-radius:6px;padding:2px 8px;background:#fff}
+pre{white-space:pre-wrap;font:inherit}
+.sub{background:var(--woodlight)}.sub a{background:var(--paper)}
+.walk{position:relative;background:linear-gradient(#3b9fd4,#8fd0e8)}
+#road{overflow-x:auto;overscroll-behavior-x:contain}
+.walk{--sh:clamp(360px,calc(100vh - 190px),724px)}
+#road{display:flex;scrollbar-width:none}
+.street{position:relative;flex:none;height:var(--sh);aspect-ratio:3/1}
+.girl{position:absolute;left:30%;bottom:calc(var(--sh)*.04);height:calc(var(--sh)*.3);aspect-ratio:260/480;background:url(girl.webp) 0 0/1800% 100%;animation:stride 7s steps(18,jump-none) infinite paused;pointer-events:none}
+.walking .girl{animation-play-state:running}
+@keyframes stride{to{background-position-x:100%}}
+.step.play{left:50%;right:auto;transform:translateX(-50%)}
+.street img{display:block;width:100%;height:100%;max-width:none}
+.street .spot span{top:100%;opacity:1}
+.step{position:absolute;top:12px}.step.l{left:12px}.step.r{right:12px}
+.shop{width:min(240px,70vw);border:3px solid var(--ink);border-radius:10px;background:url(street.webp) no-repeat;margin-bottom:20px}
+
+.signs .in{gap:18px 14px;padding-block:14px 16px;align-items:flex-start}
+.signs strong{align-self:center}
+.signs a{position:relative;margin-top:14px;background:var(--c);border-radius:4px 4px 16px 16px;transform-origin:50% -14px;transition:translate .2s}
+.signs a::before{content:'';position:absolute;bottom:100%;left:18%;right:18%;height:14px;border:solid var(--ink);border-width:0 2px}
+.signs a::after{content:'';position:absolute;bottom:calc(100% + 15px);left:-10px;right:-10px;height:4px;background:#d9627c;border-radius:4px}
+.signs a:hover{animation:swing .9s ease-in-out}
+.signs a[aria-current]{background:var(--c);translate:0 6px;box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--ink)}
+.signs a[href="#street"]{--c:#fffaf0}.signs a[href="#cafe"]{--c:#f9bb3b}.signs a[href="#pixel"]{--c:#8fc0d0}.signs a[href="#bhandarkars"]{--c:#f3a63f}.signs a[href="#hooked"]{--c:#ec9079}.signs a[href="#mediums"]{--c:#cbb2cf}.signs a[href="#marukatte"]{--c:#9fc0b6}
+.signs a[aria-current]::before{height:20px}.signs a[aria-current]::after{bottom:calc(100% + 21px)}
+@keyframes swing{25%{rotate:6deg}50%{rotate:-4deg}75%{rotate:2deg}}
+@media (prefers-reduced-motion:reduce){.signs a:hover{animation:none}}
+.street .spot:hover{outline:0;background:none}
+.street .spot span{display:none}
+.street .spot[href="#hooked"]{cursor:url(cur-hooked.png) 37 3,pointer}
+.street .spot[href="#marukatte"]{cursor:url(cur-marukatte.png) 28 24,pointer}
+.street .spot[href="#mediums"]{cursor:url(cur-mediums.png) 28 23,pointer}
+.street .spot[href="#pixel"]{cursor:url(cur-pixel.png) 8 8,pointer}
+.cloud{position:absolute;touch-action:none;user-select:none;-webkit-user-drag:none;cursor:grab;height:auto}
+.cloud:active{cursor:grabbing}
+@media (pointer:fine){.cloud,.cloud:active{cursor:none}}
+#tip{position:fixed;pointer-events:none;z-index:20;max-width:none}
+.girl.left{transform:scaleX(-1)}
+.step{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1;display:flex;flex-direction:column}
+#p-street:not([hidden]){flex:1;display:flex;flex-direction:column}
+.walk{flex:1;min-height:calc(var(--sh) + 76px);background:linear-gradient(#6ec8e4,#79cde7 calc(var(--sh)*.08),#8bd5ea calc(var(--sh)*.25),#a7e0ef calc(var(--sh)*.41),#cbecf5 calc(var(--sh)*.58),#e4f5fb calc(var(--sh)*.7),#e8f6fc calc(var(--sh)*.85),#7b7f82 calc(var(--sh)*.87))}
+#road{position:absolute;inset:0;align-items:flex-start;overflow-y:hidden}
+.street::after{content:'';position:absolute;left:0;right:0;top:calc(100% + 10px);height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='18'%3E%3Crect x='20' y='3' width='70' height='11' rx='4' fill='%23fffaf0' stroke='%231d1712' stroke-width='2.5'/%3E%3C/svg%3E") repeat-x;background-repeat:round no-repeat}
+.girl{bottom:auto;top:calc(var(--sh)*.66)}
+.walk .hint{position:absolute;left:0;right:0;bottom:0;padding-block:8px;color:#fffaf0;pointer-events:none}
+@media (max-width:600px){.walk{--sh:clamp(360px,calc(100vh - 300px),724px)}}
+#road{pointer-events:none;z-index:1}
+.street img{pointer-events:none}
+.street .spot{pointer-events:auto}
+.cloud{z-index:3}.cloud.back{z-index:0}
+.girl{z-index:2}
+.step,.walk .hint{z-index:5}
+.shop{background-color:#b6e4f2}
+.signs a.logo,.signs a.logo[aria-current]{background:none;border:0;box-shadow:none;padding:0;margin:0 auto 0 0;translate:none;animation:none;align-self:center;border-radius:0}
+.signs a.logo::before,.signs a.logo::after{display:none}
+.logo img{display:block;height:58px;width:auto}
+
+nav.signs{position:relative}
+.signs::before{content:'';position:absolute;left:0;right:0;top:0;height:32px;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27180%27 height=%2732%27 viewBox=%270 0 180 32%27%3E%3Cpath d=%27M0 16C22 11 68 11 90 16S158 21 180 16%27 fill=%27none%27 stroke=%27%231d1712%27 stroke-width=%275.5%27 stroke-linecap=%27round%27/%3E%3Cpath d=%27M0 16C22 11 68 11 90 16S158 21 180 16%27 fill=%27none%27 stroke=%27%233f7a34%27 stroke-width=%272.8%27 stroke-linecap=%27round%27/%3E%3Cg fill=%27%237fb34f%27 stroke=%27%231d1712%27 stroke-width=%271.4%27%3E%3Cellipse cx=%2730%27 cy=%277%27 rx=%279%27 ry=%274%27 transform=%27rotate%28-40 30 7%29%27/%3E%3Cellipse cx=%2760%27 cy=%277.5%27 rx=%278%27 ry=%273.6%27 transform=%27rotate%2835 60 7.5%29%27/%3E%3Cellipse cx=%27118%27 cy=%2724%27 rx=%279%27 ry=%274%27 transform=%27rotate%2840 118 24%29%27/%3E%3Cellipse cx=%27150%27 cy=%2723.5%27 rx=%278%27 ry=%273.6%27 transform=%27rotate%28-35 150 23.5%29%27/%3E%3Cellipse cx=%278%27 cy=%2723%27 rx=%277%27 ry=%273.2%27 transform=%27rotate%2830 8 23%29%27/%3E%3Cellipse cx=%27172%27 cy=%278%27 rx=%277%27 ry=%273.2%27 transform=%27rotate%2835 172 8%29%27/%3E%3C/g%3E%3Cpath d=%27M90 16c-2-6 3-9 6-6%27 fill=%27none%27 stroke=%27%233f7a34%27 stroke-width=%271.8%27 stroke-linecap=%27round%27/%3E%3Ccircle cx=%2790%27 cy=%2716%27 r=%273.2%27 fill=%27%23ec9079%27 stroke=%27%231d1712%27 stroke-width=%271.4%27/%3E%3C/svg%3E") repeat-x 0 0/180px 32px;pointer-events:none;z-index:2}
+.signs .in{flex-wrap:nowrap;align-items:center;gap:12px;padding-block:0}
+.signs a.logo{margin:0;flex:none}
+.logo img{height:46px;margin-top:10px}
+.tabs{display:flex;gap:10px;margin-left:auto;min-width:0;overflow-x:auto;scrollbar-width:none;padding:38px 8px 14px}
+.tabs::-webkit-scrollbar{display:none}
+.signs .tabs a{flex:none;margin-top:0;font-size:.98rem;padding:2px 10px;border-width:2px;transform-origin:50% -22px;white-space:nowrap}
+.signs .tabs a:not([aria-current]){box-shadow:0 2px 0 var(--ink)}
+.signs .tabs a[aria-current]{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink);translate:0 5px}
+.signs .tabs a::after{display:none}
+.signs .tabs a::before{height:22px;border-width:0 2px}
+.signs .tabs a[aria-current]::before{height:27px}
+.walk{--sh:clamp(320px,calc(100vh - 215px),724px);min-height:calc(var(--sh) + 130px)}
+.step{top:auto;bottom:12px}
+.walk .hint{bottom:62px;padding:0 16px;font-size:1.15rem}
+.room{margin:20px 0 0;border:3px solid var(--ink);border-radius:10px;box-shadow:0 5px 0 var(--ink);overflow:hidden;background:var(--paper)}
+.room img{display:block;width:100%;height:auto}
+.shoplogo{display:block;height:84px;width:auto;max-width:100%}
+a.top{display:block;cursor:pointer}
+#p-hooked .spot span{top:50%}
+[data-tip]{cursor:pointer}
+@media (pointer:fine){[data-tip]{cursor:none}}
+.spot span{display:none!important}
+#ctag{position:fixed;left:0;top:0;z-index:40;pointer-events:none;transform:translate(16px,12px) rotate(-3deg);background:var(--paper);color:var(--ink);border:2.5px solid var(--ink);border-radius:8px 8px 8px 2px;padding:1px 12px;font:1.2rem var(--hand);box-shadow:0 3px 0 var(--ink);white-space:nowrap;animation:wig .8s ease-in-out infinite alternate}
+#ctag::before{content:'';position:absolute;left:-19px;top:-15px;width:20px;height:22px;background:var(--ink);clip-path:polygon(0 0,100% 55%,45% 100%)}
+@keyframes wig{to{rotate:3deg}}
+a.crate{text-decoration:none;color:var(--ink)}
+.bigbtn{display:inline-block;background:var(--coral);color:var(--ink);border:2.5px solid var(--ink);border-radius:6px;padding:4px 16px;box-shadow:0 3px 0 var(--ink);text-decoration:none;font:1.2rem var(--hand)}
+</style>
+
+<nav class="signs"><div class="in"><a class="logo" href="#street"><img src="logo-main.svg" alt="Samurai Bun Girl"></a>
+<div class="tabs"><a href="#street">The street</a><a href="#cafe">Cafe</a><a href="#pixel">Pixel</a><a href="#bhandarkars">Bhandarkar's</a><a href="#hooked">Hooked</a><a href="#mediums">Mediums</a><a href="#marukatte">Marukatte</a></div></div></nav>
+
+<main>
+<section id="p-street">
+<div class="walk"><div id="road" tabindex="0" aria-label="Street, scroll sideways"><div class="street">
+<img src="street.webp" width="2576" height="858" alt="Illustrated street with a cafe, Pixel, Bhandarkar's, Hooked topped with yarn and a crochet hook, Mediums and Marukatte">
+<a class="spot" href="#cafe" style="left:3.40%;top:32.44%;width:7.10%;height:48.21%" data-tip="Cafe" aria-label="Cafe"><span>Cafe</span></a>
+<a class="spot" href="#pixel" style="left:16.01%;top:22.53%;width:7.75%;height:58.12%" aria-label="Pixel"><span>Pixel</span></a>
+<a class="spot" href="#bhandarkars" style="left:31.27%;top:39.95%;width:11.01%;height:40.70%" data-tip="Bhandarkar's" aria-label="Bhandarkar's"><span>Bhandarkar's</span></a>
+<a class="spot" href="#hooked" style="left:56.88%;top:15.02%;width:8.65%;height:65.63%" aria-label="Hooked"><span>Hooked</span></a>
+<a class="spot" href="#mediums" style="left:66.23%;top:24.03%;width:8.55%;height:56.62%" aria-label="Mediums"><span>Mediums</span></a>
+<a class="spot" href="#marukatte" style="left:75.54%;top:25.98%;width:11.56%;height:54.67%" aria-label="Marukatte"><span>Marukatte</span></a>
+</div></div>
+<img id="tip" src="drag.png" alt="" hidden><div class="girl" role="img" aria-label="Samurai Bun Girl walking"></div><p class="hint">Hold an arrow to run that way. Let go to stroll. Drag the clouds too.</p><button class="step play" type="button" id="play">Pause</button><button class="step l" type="button" data-d="-1" aria-label="Walk left, hold to run">&larr;</button><button class="step r" type="button" data-d="1" aria-label="Walk right, hold to run">&rarr;</button></div>
+
+</section>
+
+<section id="p-cafe" hidden><div class="in page">
+<div class="shop" role="img" aria-label="Cafe building" style="aspect-ratio:183/414;background-size:1407.75% auto;background-position:3.66% 62.64%"></div>
+<h1>Cafe</h1><div class="grid"><div class="board"><h2>Opening soon</h2><p>A spot to sit down. Tell me what happens at the cafe.</p></div></div>
+<p><a href="#street">Back to the street</a></p></div></section>
+<section id="p-pixel" hidden><div class="in page">
+<h1><img class="shoplogo" src="logo-pixel.svg" alt="Pixel"></h1>
+<p>My design work, hung on the wall. Point at a frame to open it on Behance.</p>
+<figure class="room" style="position:relative"><img src="room-pixel.webp" width="1536" height="1024" alt="Pixel studio: SBG stands at a desk with a monitor, in front of a wall of six framed project pieces">
+<a class="spot" href="https://www.behance.net/madhurab" target="_blank" rel="noopener" data-tip="Open project 1 on Behance" style="left:34.38%;top:11.33%;width:16.54%;height:18.95%" aria-label="Open project 1 on Behance"><span>x</span></a><a class="spot" href="https://www.behance.net/madhurab" target="_blank" rel="noopener" data-tip="Open project 2 on Behance" style="left:51.30%;top:11.33%;width:12.63%;height:24.80%" aria-label="Open project 2 on Behance"><span>x</span></a><a class="spot" href="https://www.behance.net/madhurab" target="_blank" rel="noopener" data-tip="Open project 3 on Behance" style="left:64.32%;top:11.33%;width:18.49%;height:18.95%" aria-label="Open project 3 on Behance"><span>x</span></a><a class="spot" href="https://www.behance.net/madhurab" target="_blank" rel="noopener" data-tip="Open project 4 on Behance" style="left:34.38%;top:30.66%;width:12.63%;height:23.24%" aria-label="Open project 4 on Behance"><span>x</span></a><a class="spot" href="https://www.behance.net/madhurab" target="_blank" rel="noopener" data-tip="Open project 5 on Behance" style="left:47.40%;top:37.50%;width:16.54%;height:16.99%" aria-label="Open project 5 on Behance"><span>x</span></a><a class="spot" href="https://www.behance.net/madhurab" target="_blank" rel="noopener" data-tip="Open project 6 on Behance" style="left:64.32%;top:30.66%;width:18.49%;height:23.24%" aria-label="Open project 6 on Behance"><span>x</span></a></figure>
+<p><a class="bigbtn" href="https://www.behance.net/madhurab" target="_blank" rel="noopener">See all projects on Behance</a> &middot; <a href="#street">Back to the street</a></p></div></section>
+<section id="p-bhandarkars" hidden><div class="in page">
+<div class="shop" role="img" aria-label="Bhandarkar's building" style="aspect-ratio:284/349;background-size:908.64% auto;background-position:35.13% 67.37%"></div>
+<h1>Bhandarkar's</h1><div class="grid"><div class="board"><h2>Opening soon</h2><p>What happens in the studio will live here.</p></div></div>
+<p><a href="#street">Back to the street</a></p></div></section>
+<section id="p-mediums" hidden><div class="in page">
+<h1><img class="shoplogo" src="logo-mediums.svg" alt="Mediums"></h1>
+<figure class="room"><img src="room-mediums.webp" width="1536" height="1024" alt="Inside Mediums: an art studio with a blank easel, shelves of brushes and paints, wall art and a worktable"></figure>
+<p><a href="#street">Back to the street</a></p></div></section>
+<section id="p-marukatte" hidden><div class="in page">
+<h1>Marukatte</h1>
+<figure class="room"><img src="room-marukatte.webp" width="1536" height="1024" alt="Inside Marukatte: a shop with shelves, a counter where a girl works, shirts and caps on racks and a New Arrival sign"></figure>
+<p><a href="#street">Back to the street</a></p></div></section>
+<section id="p-hooked" hidden>
+<div class="scene">
+<img src="scene.webp" width="2400" height="1603" alt="Illustrated backyard stall with an Up for Adoption sign, wooden crates, the adoption process note, the Hooked logo, tables, baskets, plants and string lights">
+<a class="spot" href="#friends" data-tip="See who&#39;s up for adoption" style="left:4.5%;top:14%;width:32%;height:75%" aria-label="See who is up for adoption"><span>x</span></a>
+<a class="spot" href="#adopt" style="left:25.4%;top:40.6%;width:9.8%;height:14.6%" data-tip="Start an adoption" aria-label="Start an adoption"><span>Start an adoption</span></a>
+<a class="spot" href="#adopt" style="left:25.6%;top:57.2%;width:8.8%;height:11.4%" data-tip="Your adoption certificate" aria-label="See the certificate"><span>See the certificate</span></a>
+<a class="spot" href="#about" style="left:55.1%;top:16.2%;width:6.7%;height:11.2%" data-tip="About Hooked" aria-label="About Hooked"><span>About Hooked</span></a>
+</div>
+<p class="hint">Point at the crates, the notes or the logo to look around.</p>
+</section>
+
+<section id="p-friends" hidden><a class="top" href="#hooked" aria-label="Back to the yard"></a><div class="in page">
+<h1>See who's up for adoption</h1>
+<p>Pick a crate to adopt the friend inside. More friends are on their way.</p>
+<div class="crates" id="crates"></div>
+<p><a href="#adopt">Ask about an adoption</a> &middot; <a href="#hooked">Back to the yard</a></p>
+</div></section>
+
+<section id="p-adopt" hidden><a class="top" href="#hooked" aria-label="Back to the yard"></a><div class="in page">
+<h1>Up for adoption</h1>
+<div class="grid">
+<div class="board" style="background:var(--sun)"><h2>Adoption process</h2><ol><li>Choose your friend</li><li>Fill the adoption form</li><li>Pay the process fee</li><li>Take your friend home</li></ol></div>
+<div class="board cert">Certificate of adoption<b id="cn">Your name</b>has a new friend<b id="cf">Friend's name</b>Each adoption comes with a certificate</div>
+</div>
+<div class="grid">
+<form class="board" id="f"><h2>Adoption form</h2>
+<label for="n">Your name</label><input id="n" required>
+<label for="fr">Friend you'd like to adopt</label><input id="fr" required>
+<label for="c">Phone or email</label><input id="c" required>
+<label for="m">Anything else?</label><textarea id="m" rows="3"></textarea>
+<button>Prepare my request</button></form>
+<div class="board"><h2>Your request</h2>
+<p>This form doesn't send anything yet. Copy your request and send it to <span class="todo">add your Instagram or email</span>.</p>
+<pre id="out">Fill the form to see your request here.</pre>
+<button type="button" id="cp" hidden>Copy request</button></div>
+</div><p><a href="#hooked">Back to the yard</a></p></div></section>
+
+<section id="p-about" hidden><a class="top" href="#hooked" aria-label="Back to the yard"></a><div class="in page">
+<h1>Hooked</h1><p class="hand" style="font-size:1.5rem;margin:0">by Samurai Bun Girl</p>
+<div class="grid">
+<div class="board"><h2>Our story</h2><p><span class="todo">Placeholder: how Hooked began and who makes the friends.</span></p></div>
+<div class="board"><h2>Say hello</h2><p><span class="todo">Placeholder: Instagram, email and city.</span></p></div>
+</div><p><a href="#hooked">Back to the yard</a></p></div></section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id), pages=['street','cafe','pixel','bhandarkars','hooked','mediums','marukatte','friends','adopt','about'], hooked=['hooked','friends','adopt','about'];
+for(let i=1;i<=9;i++)$('crates').insertAdjacentHTML('beforeend',`<a class="crate" href="#adopt" data-n="${i}" data-tip="Adopt this friend"><p>Coming soon</p></a>`);
+function show(){const h=location.hash.slice(1),cur=pages.includes(h)?h:'street';
+
+pages.forEach(p=>$('p-'+p).hidden=p!==cur);
+document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+cur||(hooked.includes(cur)&&a.hash==='#hooked')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+scrollTo(0,0);const cu=document.querySelector('.tabs a[aria-current]');if(cu)cu.scrollIntoView({inline:'center',block:'nearest'})}
+addEventListener('hashchange',show);show();
+const road=$('road'), walkBox=road.parentNode, first=road.firstElementChild;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const copy=first.cloneNode(true);copy.setAttribute('aria-hidden','true');copy.querySelectorAll('a').forEach(a=>a.tabIndex=-1);road.append(copy);
+let on=!still, held=false, pos=0, last=0;
+const wrap=x=>{const w=first.offsetWidth;return ((x%w)+w)%w};
+function tick(t){const dt=Math.min(t-last,50)/1000;last=t;
+const go=on&&!held&&!$('p-street').hidden;walkBox.classList.toggle('walking',go);
+if(go){if(Math.abs(road.scrollLeft-pos)>2)pos=road.scrollLeft;pos=wrap(pos+dir*speed*dt*first.offsetHeight*.042);road.scrollLeft=pos}
+requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+road.addEventListener('pointerdown',()=>held=true);
+['pointerup','pointercancel'].forEach(n=>addEventListener(n,e=>{if(e.pointerType!=='mouse')held=false}));
+addEventListener('pointerup',()=>held=false);
+road.addEventListener('focusin',e=>held=e.target.matches(':focus-visible'));
+road.addEventListener('focusout',()=>held=false);
+addEventListener('hashchange',()=>held=false);
+const label=()=>$('play').textContent=on?'Pause':'Walk';label();
+$('play').onclick=()=>{on=!on;label()};
+let dir=1, speed=1;
+const girl=walkBox.querySelector('.girl');
+const FAST=6, keys={ArrowLeft:-1,ArrowRight:1};
+function pace(v){speed=v;girl.style.animationDuration=7/v+'s'}
+function steer(d){dir=d;on=true;held=false;label();pos=road.scrollLeft;girl.classList.toggle('left',dir<0);pace(FAST)}
+const release=()=>{if(speed!==1)pace(1)};
+document.querySelectorAll('.step[data-d]').forEach(b=>{const d=+b.dataset.d;
+b.onpointerdown=e=>{if(e.button)return;b.setPointerCapture(e.pointerId);steer(d)};
+b.onpointerup=b.onpointercancel=b.onlostpointercapture=release;
+b.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();steer(d)}};
+b.onkeyup=b.onblur=release;
+b.oncontextmenu=e=>e.preventDefault()});
+addEventListener('keydown',e=>{const d=keys[e.key];
+if(!d||$('p-street').hidden||e.altKey||e.ctrlKey||e.metaKey)return;
+e.preventDefault();if(!e.repeat)steer(d)});
+addEventListener('keyup',e=>{if(keys[e.key])release()});
+addEventListener('blur',release);
+addEventListener('hashchange',release);
+walkBox.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){road.scrollLeft=pos=wrap(road.scrollLeft+e.deltaY);e.preventDefault()}},{passive:false});
+const tip=$('tip');let dragging=null;
+const slots=[0,1,2,3,4,5].sort(()=>Math.random()-.5);
+const moveTip=e=>{tip.style.left=e.clientX-7+'px';tip.style.top=e.clientY-7+'px'};
+slots.forEach((slot,i)=>{const big=i<3,c=new Image();c.src=big?'cloud-l.png':'cloud-s.png';c.alt='';const back=i===1||i===4;c.className='cloud'+(back?' back':'');c.draggable=false;
+c.style.width=`calc(var(--sh)*${big?.3:.17})`;
+c.style.left=(slot*16+Math.random()*7)+'%';c.style.top=`calc(var(--sh)*${(back?.27+Math.random()*.12:.09+Math.random()*.13).toFixed(3)})`;
+let dx,dy;
+const show=(e,src)=>{if(e.pointerType!=='mouse')return;tip.src=src;tip.style.width=src==='drag.png'?'55px':'28px';tip.hidden=false;moveTip(e)};
+c.onpointerenter=e=>{if(!dragging)show(e,'drag.png')};
+c.onpointerleave=()=>{if(!dragging)tip.hidden=true};
+c.onpointerdown=e=>{e.preventDefault();dragging=c;c.setPointerCapture(e.pointerId);const r=c.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top;show(e,'drag-press.png')};
+c.onpointermove=e=>{if(e.pointerType==='mouse')moveTip(e);if(dragging!==c)return;const r=walkBox.getBoundingClientRect();
+c.style.left=Math.max(0,Math.min(r.width-c.offsetWidth,e.clientX-r.left-dx))+'px';
+c.style.top=Math.max(0,Math.min(r.height-c.offsetHeight,e.clientY-r.top-dy))+'px'};
+c.onlostpointercapture=e=>{dragging=null;tip.hidden=true};
+walkBox.insertBefore(c,girl)});
+addEventListener('hashchange',()=>tip.hidden=true);
+$('crates').addEventListener('click',e=>{const c=e.target.closest('.crate');if(!c)return;$('fr').value='Crate '+c.dataset.n;$('cf').textContent=$('fr').value});
+const ctag=document.createElement('div');ctag.id='ctag';ctag.hidden=true;document.body.append(ctag);
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const t=e.target.closest&&e.target.closest('[data-tip]');
+if(!t){ctag.hidden=true;return}ctag.textContent=t.dataset.tip;ctag.style.left=e.clientX+'px';ctag.style.top=e.clientY+'px';ctag.hidden=false});
+document.addEventListener('pointerleave',()=>ctag.hidden=true);addEventListener('hashchange',()=>ctag.hidden=true);
+$('n').oninput=e=>$('cn').textContent=e.target.value||'Your name';
+$('fr').oninput=e=>$('cf').textContent=e.target.value||"Friend's name";
+$('f').onsubmit=e=>{e.preventDefault();$('out').textContent=`Hi! I'd like to adopt ${$('fr').value}.\nName: ${$('n').value}\nContact: ${$('c').value}\n${$('m').value}`;$('cp').hidden=false;$('cp').textContent='Copy request'};
+$('cp').onclick=()=>navigator.clipboard.writeText($('out').textContent).then(()=>$('cp').textContent='Copied',()=>{getSelection().selectAllChildren($('out'));$('cp').textContent='Selected, copy it now'});
+</script>
+
+</body></html>
