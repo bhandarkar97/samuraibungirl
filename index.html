@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Samurai Bun Girl</title>
 <meta name="claude:search" content="Website for the Samurai Bun Girl brand. The home page is an illustrated street where each shop opens a page, including Hooked, an adoption stall for crochet friends.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -521,7 +520,7 @@ Object.assign(PRODUCTS[1],{name:'Pink twisted headband',price:249,img:'hk-pinkba
 PRODUCTS.push({id:15,name:'Pineapple keychain',price:149,img:'hk-pineapple-cut.webp',pimg:'hk-pineapple.webp',desc:'A little crochet pineapple on a key ring. Details coming soon.',pts:[],ship:false},{id:16,name:'Bunny keychain',price:149,img:'hk-bunny-cut.webp',pimg:'hk-bunny.webp',desc:'A crochet bunny head on a key ring. Details coming soon.',pts:[],ship:false});
 // SHOP SHEET (Marukatte details): [availability, quantity in stock, title, size, price, one of a kind 0/1]
 const MK=[["Add to cart", 10, "Teal granny bandana", "", 299, 0], ["Add to cart", 10, "Pink twisted headband", "", 249, 1], ["Add to cart", 10, "Tote bag", "", 349, 0], ["Add to cart", 10, "Notebook", "", 249, 0], ["Add to cart", 10, "Sticker pack", "", 99, 0], ["Add to cart", 10, "Art print", "", 299, 0], ["Add to cart", 4, "Tea coaster set", "3.5 x 3.5 in, set of 4", 449, 0], ["Add to cart", 4, "Coffee coaster set", "3.5 x 3.5 in, set of 4", 449, 0], ["Add to cart", 4, "Beer coaster set", "3.5 x 3.5 in, set of 4", 449, 0], ["Add to cart", 2, "Magnetic coaster", "3.5 x 3.5 in", 150, 0], ["Add to cart", 10, "Bandana", "", 199, 0], ["Add to cart", 10, "Tote bag 2", "", 349, 0], ["Add to cart", 10, "Sample sticker", "", 99, 0], ["Add to cart", 10, "Poster", "", 349, 0], ["Add to cart", 10, "Hoodie", "", 999, 0], ["Add to cart", 5, "Pineapple keychain", "", 149, 0], ["Add to cart", 5, "Bunny keychain", "", 149, 0]];
-PRODUCTS.forEach((p,i)=>{const r=MK[i];if(!r)return;p.sold=r[0]==='Sold out';p.stock=Math.max(0,+r[1]||0);p.name=r[2];p.size=r[3];p.price=+r[4];p.ook=!!r[5];if(!p.stock)p.sold=true});
+PRODUCTS.forEach((p,i)=>{const r=MK[i];if(!r)return;p.sold=r[0]==='Sold out';p.stock=Math.max(0,+r[1]||0);p.name=r[2];p.size=r[3];p.price=+r[4];p.ook=!!r[5];if(p.ook&&p.stock>1)p.stock=1;if(!p.stock)p.sold=true});
 const GRP={0:[[0,{w:62,l:-2,b:-12,r:-6}],[1,{w:38,l:56,b:-18,r:6}]],15:[[15,{w:44,l:2,b:-30,r:-5}],[16,{w:40,l:56,b:-32,r:5}]]};
 const getP=k=>{const[i,v]=String(k).split('-'),p=PRODUCTS[i];return v&&p.vs?{...p,name:p.name+' ('+p.vs[v][0]+')',img:p.vs[v][1]}:p};
 let bagQ={};try{bagQ=JSON.parse(localStorage.getItem('sbg-bag')||'{}')}catch(e){}
@@ -572,5 +571,3 @@ $('oout').textContent=`Hi! I'd like to order:\n${ids.map(k=>`${bagQ[k]} x ${getP
 $('ocp').onclick=()=>navigator.clipboard.writeText($('oout').textContent).then(()=>$('ocp').textContent='Copied',()=>{getSelection().selectAllChildren($('oout'));$('ocp').textContent='Selected, copy it now'});
 drawBag();
 </script>
-
-</body></html>
