@@ -144,7 +144,7 @@ p.crumb{margin:0 0 8px}
 .wfg{position:absolute;z-index:3;pointer-events:none;display:block}
 .wall:hover,.wall:focus-visible{filter:brightness(1.08);outline:3px solid var(--teal)}
 #p-mediums .sec{font:1.5rem var(--hand);margin:26px 0 10px}
-.wallrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-bottom:8px}
+.bkb{display:inline-block;background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:10px;box-shadow:0 4px 0 var(--ink);padding:6px 20px;font:1.3rem var(--hand);text-decoration:none}.bkb:hover{transform:translateY(-2px)}p.bk{margin:26px 0 10px}#p-mediums h2.sec{width:min(1100px,100% - 32px);margin:26px auto 12px}#p-mediums p.bk{width:min(1100px,100% - 32px);margin:26px auto 10px}.wallrow button{display:flex;flex-direction:column;justify-content:flex-start}.wallrow small{font:.95rem var(--body);opacity:.7}.wallrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-bottom:8px}
 .wallrow button{background:var(--paper);border:3px solid var(--ink);border-radius:10px;box-shadow:0 4px 0 var(--ink);padding:8px;cursor:pointer;color:var(--ink);font:1.15rem var(--hand);text-align:center}
 .wallrow img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;margin-bottom:6px}
 .cer{position:absolute;z-index:2;padding:0;border:0;background:none;box-shadow:none;cursor:pointer}.cer img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(80,40,10,.3));transition:transform .15s}.cer:hover img,.cer:focus-visible img{transform:translateY(-3px) scale(1.04)}.cer:focus-visible{outline:none}
@@ -322,30 +322,30 @@ h1{font-size:clamp(1.25rem,2.4vw,1.7rem);letter-spacing:.03em}
 <section id="p-cafe" class="enter" style="--fl:#e0b07a" hidden><div class="in page">
 <figure class="room full"><div class="rhead"><span>The cafe. Pull up a stool.</span></div><div class="stage"><img src="room-cafe.webp" width="1536" height="1024" alt="Inside the cafe: SBG behind a coral counter with a cake dome and espresso machine, a chalkboard menu reading places to visit and things to cook, a window with plants and a small table with stools"></div></figure>
 <div class="cards3"><div class="board"><h2>Places to visit</h2><p>My favourite spots, coming soon.</p></div><div class="board"><h2>Things to cook</h2><p>Recipes I love, coming soon.</p></div></div>
-<p><a href="#street">Back to the street</a></p></div></section>
+<p class="bk"><a class="bkb" href="#street">&lsaquo; Back to the street</a></p></div></section>
 <section id="p-pixel" class="enter" style="--fl:#e6ac77" hidden><div class="in page">
 <figure class="room crop full"><div class="rhead"><span>My design work, hung on the wall. Point at a frame to open the project.</span></div><div class="stage"><img src="room-pixel.webp" width="1536" height="1024" alt="Pixel studio: SBG stands at a desk in front of a wall with two framed projects, an automotive trends study and a beverage coaster design">
 <a class="spot" href="#automotive" data-tip="Open: Automotive trends study" style="left:32.94%;top:12.30%;width:25.26%;height:28.12%" aria-label="Automotive trends study"><span>x</span></a><a class="spot" href="#coasters" data-tip="Open: Beverage coaster design" style="left:59.64%;top:12.89%;width:23.31%;height:25.00%" aria-label="Beverage coaster design"><span>x</span></a></div></figure>
 <h2 class="phead">Projects</h2>
 <div class="cards"><a class="card" href="#automotive"><img src="cover-automotive.webp" width="900" height="650" alt=""><b>Automotive trends</b><span>A study of current trends in the automotive world</span></a>
 <a class="card" href="#coasters"><img src="cp-hero.webp" width="900" height="1015" alt=""><b>Beverage coasters</b><span>Twelve punny coasters for tea, coffee and beer people</span></a></div>
-<p><a class="bigbtn" href="https://www.behance.net/madhurab" target="_blank" rel="noopener">See all projects on Behance</a> &middot; <a href="#street">Back to the street</a></p></div></section>
+<p><a class="bigbtn" href="https://www.behance.net/madhurab" target="_blank" rel="noopener">See all projects on Behance</a></p><p class="bk"><a class="bkb" href="#street">&lsaquo; Back to the street</a></p></div></section>
 <section id="p-bhandarkars" class="enter" style="--fl:#f2dcae" hidden><div class="in page bhp">
 <div class="bhead abt"><div class="shop" role="img" aria-label="My home" style="aspect-ratio:284/349;background-size:908.64% auto;background-position:35.13% 67.37%"></div><div><p class="hi">Hi, I'm Madhura</p><h1>About me</h1><p class="lead">I'm the Samurai Bun Girl. Come on in, this is my home and the little things I love.</p><p class="bio">By day I design car interfaces (HMI), and the rest of the time I make things with my hands: crochet friends, paintings, ceramics, a few good meals, and the odd dive. This little street is where all of it lives. Draft text, I will write my own version soon.</p><div class="chips"><span>UX designer</span><span>Crochet</span><span>Painting</span><span>Ceramics</span><span>Cooking</span><span>Diving</span></div></div></div>
 <div class="acts abtl"><a class="act" href="#pixel"><b>My work</b><small>UX and HMI projects.</small></a><a class="act" href="#hooked"><b>My crochet</b><small>Friends to adopt, wearables and keychains.</small></a><a class="act" href="#mediums"><b>My art</b><small>Paintings and ceramics.</small></a><a class="act" href="#cafe"><b>My kitchen</b><small>Favourite places and things to cook.</small></a></div>
 <div class="gal"><h2>Around the house</h2><p class="sub">Little corners of home.</p><div class="pols"><figure class="pol" style="--r:-2.5deg"><i class="tape"></i><div class="ph"><span>photo goes here</span></div><figcaption>caption here</figcaption></figure><figure class="pol" style="--r:1.8deg"><i class="tape"></i><div class="ph"><span>photo goes here</span></div><figcaption>caption here</figcaption></figure><figure class="pol" style="--r:-1.2deg"><i class="tape"></i><div class="ph"><span>photo goes here</span></div><figcaption>caption here</figcaption></figure></div></div><div class="gal"><h2>What I do for fun</h2><p class="sub">Hobbies, projects and happy messes.</p><div class="pols"><figure class="pol" style="--r:-2.5deg"><i class="tape"></i><div class="ph"><span>photo goes here</span></div><figcaption>caption here</figcaption></figure><figure class="pol" style="--r:1.8deg"><i class="tape"></i><div class="ph"><span>photo goes here</span></div><figcaption>caption here</figcaption></figure><figure class="pol" style="--r:-1.2deg"><i class="tape"></i><div class="ph"><span>photo goes here</span></div><figcaption>caption here</figcaption></figure></div></div><div class="gal"><h2>Under the water</h2><p class="sub">From my dives.</p><div class="pols"><figure class="pol" style="--r:-2.5deg"><i class="tape"></i><div class="ph"><span>photo goes here</span></div><figcaption>caption here</figcaption></figure><figure class="pol" style="--r:1.8deg"><i class="tape"></i><div class="ph"><span>photo goes here</span></div><figcaption>caption here</figcaption></figure><figure class="pol" style="--r:-1.2deg"><i class="tape"></i><div class="ph"><span>photo goes here</span></div><figcaption>caption here</figcaption></figure></div></div>
-<p><a href="#street">Back to the street</a></p></div></section>
+<p class="bk"><a class="bkb" href="#street">&lsaquo; Back to the street</a></p></div></section>
 <section id="p-mediums" class="enter" style="--fl:#eeaf6a" hidden><div class="in page">
 <figure class="room full"><div class="rhead"><span>The art studio. Tap a painting on the wall to see it up close.</span></div><div class="stage"><img src="room-mediums.webp" width="1536" height="1024" alt="Inside Mediums: an art studio with a blank easel, shelves of brushes and paints, wall art and a worktable"><button class="wall" type="button" data-a="0" data-tip="Lamplit evening" aria-label="See the painting: Lamplit evening" style="left:61.0%;top:15.43%;width:12.37%;height:18.95%"><img src="art-lamps.webp" alt="" style="object-position:30% 50%"></button><button class="wall" type="button" data-a="1" data-tip="Rainy walk" aria-label="See the painting: Rainy walk" style="left:77.21%;top:16.89%;width:5.34%;height:12.21%"><img src="art-rain.webp" alt=""></button><button class="wall" type="button" data-a="2" data-tip="Kathakali" aria-label="See the painting: Kathakali" style="left:85.6%;top:25.3%;width:5.85%;height:12.4%"><img src="art-kathakali.webp" alt=""></button><button class="cer" type="button" data-c="0" data-tip="Wildflower mug" aria-label="See the ceramic: Wildflower mug" style="left:33.30%;top:16.41%;width:7.88%;height:10.46%"><img src="cer-mug-cut.webp" alt=""></button><button class="cer" type="button" data-c="1" data-tip="Giraffe ring dish" aria-label="See the ceramic: Giraffe ring dish" style="left:42.87%;top:30.75%;width:4.10%;height:11.16%"><img src="cer-giraffe-cut.webp" alt=""></button><button class="cer" type="button" data-c="2" data-tip="Moo mug" aria-label="See the ceramic: Moo mug" style="left:36.94%;top:46.50%;width:7.49%;height:10.25%"><img src="cer-cow-cut.webp" alt=""></button><img class="wfg" src="sbg-mediums.webp" alt="" style="left:1.14%;top:17.09%;width:23.76%;height:82.03%"></div></figure>
-<h2 class="sec">All the work</h2><div class="wallrow" id="wallrow"></div>
-<div class="acts"><a class="act" href="#pixel"><b>See the Pixel projects</b><small>Design work from the studio.</small></a><a class="act" href="#friends"><b>Visit Hooked</b><small>Crochet friends up for adoption.</small></a><a class="act" href="#marukatte"><b>Shop at Marukatte</b><small>Paintings and ceramics that are up for sale.</small></a></div>
-<p><a href="#street">Back to the street</a></p></div></section>
+<h2 class="sec">Art</h2><div class="wallrow" id="wallrow"></div>
+<h2 class="sec">Ceramics</h2><div class="wallrow" id="cerrow"></div>
+<p class="bk"><a class="bkb" href="#street">&lsaquo; Back to the street</a></p></div></section>
 <section id="p-marukatte" class="enter" style="--fl:#efce93" hidden><div class="in page">
 <figure class="room crop crop2 full"><div class="rhead"><span>Tap something on the shelves to see the details and add it to your cart. Tap the basket on the counter to check out.</span></div><div class="stage"><img src="room-marukatte.webp" width="1536" height="1024" alt="Inside Marukatte: a shop with shelves of baskets, a checkered floor and a counter where SBG works the till"><button class="slot" type="button" data-i="0" style="left:18.95%;top:16.60%;width:6.38%;height:14.06%"></button><button class="slot" type="button" data-i="15" style="left:28.32%;top:16.60%;width:6.38%;height:14.06%"></button><button class="slot" type="button" data-i="2" style="left:18.95%;top:30.27%;width:6.38%;height:14.06%"></button><button class="slot" type="button" data-i="3" style="left:28.32%;top:30.27%;width:6.38%;height:14.06%"></button><button class="slot" type="button" data-i="4" style="left:18.95%;top:43.95%;width:6.38%;height:14.06%"></button><button class="slot" type="button" data-i="5" style="left:28.32%;top:43.95%;width:6.38%;height:14.06%"></button><button class="slot" type="button" data-i="6" style="left:65.30%;top:16.60%;width:6.38%;height:14.06%"></button><button class="slot" type="button" data-i="7" style="left:74.67%;top:16.60%;width:6.38%;height:14.06%"></button><button class="slot" type="button" data-i="8" style="left:65.30%;top:30.27%;width:6.38%;height:14.06%"></button><button class="slot" type="button" data-i="9" style="left:74.67%;top:30.27%;width:6.38%;height:14.06%"></button><button class="slot" type="button" data-i="10" style="left:65.30%;top:43.95%;width:6.38%;height:14.06%"></button><button class="slot" type="button" data-i="11" style="left:74.67%;top:43.95%;width:6.38%;height:14.06%"></button><button class="slot" type="button" data-i="12" style="left:38.87%;top:16.60%;width:6.38%;height:14.06%"></button><button class="slot" type="button" data-i="13" style="left:46.81%;top:16.60%;width:6.38%;height:14.06%"></button><button class="slot" type="button" data-i="14" style="left:54.75%;top:16.60%;width:6.38%;height:14.06%"></button>
 <div class="mkgirl" aria-hidden="true" style="position:absolute;left:32.55%;width:26.04%;top:32.23%;height:35.94%;overflow:hidden;pointer-events:none"><img src="sbg-mediums.webp" alt="" style="position:absolute;left:11.25%;top:2.7%;width:75%;height:187.5%;max-width:none"></div><a class="spot" href="#cart" data-tip="Go to billing" style="left:25.26%;top:68.36%;width:46.48%;height:23.63%" aria-label="Go to billing"><span>x</span></a><a class="spot bsk" href="#cart" data-tip="Open your cart and billing" aria-label="Open your cart and billing" style="left:56.3%;top:51.8%;width:12.4%;height:16.6%"><div class="bth" id="bth"></div><b class="bbadge" id="bbadge" hidden>0</b></a></div></figure>
 <h2 class="sec">Everything on the shelves</h2>
 <div class="pgrid" id="pgrid"></div>
-<p><a href="#street">Back to the street</a></p></div></section>
+<p class="bk"><a class="bkb" href="#street">&lsaquo; Back to the street</a></p></div></section>
 <section id="p-cart" hidden><div class="in page">
 <p class="crumb"><a href="#marukatte">&larr; Back to the shop</a></p>
 <h1>Billing</h1>
@@ -355,7 +355,7 @@ h1{font-size:clamp(1.25rem,2.4vw,1.7rem);letter-spacing:.03em}
 <button>Prepare my order</button></form>
 <p><span class="todo">Payments are not connected yet. For now this makes an order message you can send. Add your Instagram or email.</span></p>
 <pre id="oout">Fill the form to see your order here.</pre><button type="button" id="ocp" hidden>Copy order</button></div></div>
-<p><a href="#marukatte">Back to the shop</a></p></div></section>
+<p class="bk"><a class="bkb" href="#street">&lsaquo; Back to the street</a></p></div></section>
 <div id="pm" hidden role="dialog" aria-modal="true" aria-labelledby="pmt"><div class="pmc" id="pmc"></div></div><button id="bag" type="button" hidden aria-label="Open cart">Cart <b id="bagn">0</b></button><div id="toast" hidden></div>
 <section id="p-hooked" hidden>
 <div class="scene"><div class="stage">
@@ -365,15 +365,15 @@ h1{font-size:clamp(1.25rem,2.4vw,1.7rem);letter-spacing:.03em}
 <a class="spot" href="#adopt" style="left:25.6%;top:57.2%;width:8.8%;height:11.4%" data-tip="Your adoption certificate" aria-label="See the certificate"><span>See the certificate</span></a>
 <a class="spot" href="#about" style="left:55.1%;top:16.2%;width:6.7%;height:11.2%" data-tip="About Hooked" aria-label="About Hooked"><span>About Hooked</span></a>
 </div></div>
-<div class="acts acts4"><a class="act" href="#friends"><b>See who's up for adoption</b><small>Meet the crochet friends waiting for a home.</small></a><a class="act" href="#adopt"><b>Start an adoption</b><small>See how adopting works and get your certificate.</small></a><a class="act" href="#about"><b>About Hooked</b><small>The story behind the stall and the maker.</small></a><a class="act" href="#marukatte"><b>Shop at Marukatte</b><small>Amigurumi, headbands and more, up for sale.</small></a></div>
 <p class="hint">Tap or point at the crates, the notes or the logo to look around.</p>
+<p class="bk" style="text-align:center"><a class="bkb" href="#street">&lsaquo; Back to the street</a></p>
 </section>
 
 <section id="p-friends" hidden><a class="top" href="#hooked" aria-label="Back to the yard"></a><div class="in page">
 <h1>See who's up for adoption</h1>
 <p>Pick a crate to adopt the friend inside. More friends are on their way.</p>
 <div class="crates" id="crates"></div>
-<p><a href="#adopt">Ask about an adoption</a> &middot; <a href="#hooked">Back to the yard</a></p>
+<p><a href="#adopt">Ask about an adoption</a></p><p class="bk"><a class="bkb" href="#street">&lsaquo; Back to the street</a></p>
 </div></section>
 
 <section id="p-adopt" hidden><a class="top" href="#hooked" aria-label="Back to the yard"></a><div class="in page">
@@ -393,14 +393,14 @@ h1{font-size:clamp(1.25rem,2.4vw,1.7rem);letter-spacing:.03em}
 <p>This form doesn't send anything yet. Copy your request and send it to <span class="todo">add your Instagram or email</span>.</p>
 <pre id="out">Fill the form to see your request here.</pre>
 <button type="button" id="cp" hidden>Copy request</button></div>
-</div><p><a href="#hooked">Back to the yard</a></p></div></section>
+</div><p class="bk"><a class="bkb" href="#street">&lsaquo; Back to the street</a></p></div></section>
 
 <section id="p-about" hidden><a class="top" href="#hooked" aria-label="Back to the yard"></a><div class="in page">
 <h1>Hooked</h1><p class="hand" style="font-size:1.5rem;margin:0">by Samurai Bun Girl</p>
 <div class="grid">
 <div class="board"><h2>Our story</h2><p><span class="todo">Placeholder: how Hooked began and who makes the friends.</span></p></div>
 <div class="board"><h2>Say hello</h2><p><span class="todo">Placeholder: Instagram, email and city.</span></p></div>
-</div><p><a href="#hooked">Back to the yard</a></p></div></section>
+</div><p class="bk"><a class="bkb" href="#street">&lsaquo; Back to the street</a></p></div></section>
 
 <section id="p-automotive" hidden><div class="in page">
 <p class="crumb"><a href="#pixel">&larr; Back to the studio</a></p>
@@ -429,7 +429,7 @@ h1{font-size:clamp(1.25rem,2.4vw,1.7rem);letter-spacing:.03em}
 <h2 class="sec">Packaging and distribution</h2>
 <div class="split"><div class="board"><h2>Packaging</h2><p>For the packaging, I aimed for a minimal yet appealing look, using plain tones to keep it simple and elegant. This helped maintain a clean and modern aesthetic.</p><h2>Distribution</h2><p>Finally, I prepared the coasters for distribution, ensuring they were packaged securely and attractively for sale or gifting.</p></div>
 <div class="trio"><figure class="ph"><img src="cp-pack1.webp" width="900" height="1200" loading="lazy" alt="Coasters wrapped in kraft paper and cotton twine with a round Samurai Bun Girl sticker"></figure><figure class="ph"><img src="cp-pack2.webp" width="900" height="1200" loading="lazy" alt="Two wrapped coaster sets seen from above, one with a cream sticker and one with a teal sticker"></figure><figure class="ph"><img src="cp-pack3.webp" width="900" height="1200" loading="lazy" alt="Wrapped coasters on a wooden table with a small figurine behind them"></figure></div></div>
-<p><a class="bigbtn" href="https://www.behance.net/gallery/199495631/Beverage-Themed-Coaster-Design" target="_blank" rel="noopener">Open on Behance</a> &middot; <a href="#pixel">Back to the studio</a></p>
+<p><a class="bigbtn" href="https://www.behance.net/gallery/199495631/Beverage-Themed-Coaster-Design" target="_blank" rel="noopener">Open on Behance</a></p><p class="bk"><a class="bkb" href="#street">&lsaquo; Back to the street</a></p>
 </div></section>
 </main>
 
@@ -558,6 +558,8 @@ addEventListener('keydown',e=>{if($('pm').hidden||!$('pmc').classList.contains('
 {let sx=null;$('pm').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});$('pm').addEventListener('touchend',e=>{if(sx===null||!$('pmc').classList.contains('frp'))return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)stepF(dx<0?1:-1)},{passive:true})}
 document.querySelectorAll('.fr').forEach(b=>b.onclick=()=>openF(+b.dataset.f));
 $('wallrow').innerHTML=ART.map((a,i)=>`<button type="button" data-a="${i}"><img src="${a.img}" alt="${esc(a.name)}">${esc(a.name)}</button>`).join('');
+$('cerrow').innerHTML=CER.map((c,i)=>`<button type="button" data-c="${i}"><img src="${c.img}" alt="${esc(c.name)}">${esc(c.name)}${c.sold?' <small>(sold out)</small>':''}</button>`).join('');
+$('cerrow').onclick=e=>{const b=e.target.closest('button');if(b)openC(+b.dataset.c)};
 $('wallrow').onclick=e=>{const b=e.target.closest('button');if(b)openA(+b.dataset.a)};
 let pmv=null;
 let pq=1;function openP(i){const p=PRODUCTS[i];if(p.sold)return;pq=1;pmv=p.vs?Object.keys(p.vs)[0]:null;const m=$('pmc');m.className='pmc';m.className='pmc';
