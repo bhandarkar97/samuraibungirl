@@ -299,6 +299,17 @@ h1{font-size:clamp(1.25rem,2.4vw,1.7rem);letter-spacing:.03em}
 .cp .sec{margin:44px 0 6px}
 @media (max-width:900px){.cp .hero,.cp .split{gap:20px}.cp .hero>.ph{max-width:100%}.cp .hero>.ph img{aspect-ratio:1/1}.cp .split{margin:28px 0}}
 @media (max-width:560px){.cp .trio .ph img{aspect-ratio:3/4}.cp .trio{gap:8px}.cp .grid4{gap:22px}}
+
+/* page padding and centred section headers, all pages */
+:root{--pad:clamp(20px,5vw,64px)}
+.page{padding-left:var(--pad)!important;padding-right:var(--pad)!important;box-sizing:border-box}
+.page>figure.room,.page>.scene{margin-left:calc(var(--pad)*-1);margin-right:calc(var(--pad)*-1);width:auto}
+.page h1,.page h2,.page .sec,.page .sub,.page .phead,.gal h2,.gal .sub,.page>p.lead,#p-pixel .phead,#p-friends h1,#p-adopt h1,#p-about h1,#p-coasters h1,#p-automotive h1{text-align:center}
+#p-mediums h2.sec,#p-mediums p.bk,#p-marukatte .sec{width:auto;margin-left:0;margin-right:0}
+#p-mediums p.bk,.page p.bk{text-align:center}
+.page .wallrow,.page .pgrid,.page .pols{max-width:1100px;margin-left:auto;margin-right:auto}
+@media (max-width:700px){.abt{text-align:left}}
+.abt>div:last-child{text-align:center}.abt .chips{justify-content:center}.abt .bio{margin-left:auto;margin-right:auto}#p-pixel .cards h2,#p-pixel .cards h3,#p-pixel .cards p,#p-pixel .cards small{text-align:center}
 </style>
 
 <nav class="signs"><div class="in"><a class="logo" href="#street"><img src="logo-main.svg" alt="Samurai Bun Girl"></a>
