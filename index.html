@@ -12,7 +12,7 @@ body{background:var(--grass);color:var(--ink);font:20px/1.55 var(--body)}
 h1,h2,h3,nav a,button,.hand{font-family:var(--hand);font-weight:400;line-height:1.15}
 h1{font-size:clamp(2.2rem,7vw,3.6rem);margin:0;text-transform:uppercase}
 h2{font-size:1.8rem;margin:0 0 8px}
-nav{background:var(--sky);border-bottom:3px solid var(--ink)}
+nav{background:var(--navc,var(--sky));transition:background-color .35s ease;border-bottom:3px solid var(--ink)}
 .in{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 nav .in{display:flex;flex-wrap:wrap;gap:10px;padding-block:12px;align-items:center}
 nav strong{font:400 1.6rem var(--hand);margin-right:auto}
@@ -312,6 +312,76 @@ h1{font-size:clamp(1.25rem,2.4vw,1.7rem);letter-spacing:.03em}
 .abt>div:last-child{text-align:center}.abt .chips{justify-content:center}.abt .bio{margin-left:auto;margin-right:auto}#p-pixel .cards h2,#p-pixel .cards h3,#p-pixel .cards p,#p-pixel .cards small{text-align:center}
 .rcp{position:absolute;z-index:3;padding:0;border:0;background:#fffcf4;border-radius:3px;box-shadow:0 2px 0 rgba(30,20,10,.35),0 6px 10px rgba(30,20,10,.3);cursor:pointer;overflow:hidden;rotate:-.6deg;transition:transform .15s}.rcp:hover{transform:translateY(-2px) rotate(.4deg)}.rcp img{display:block;width:100%;height:100%;object-fit:contain}
 .pmc.rcpp{display:block;width:min(1000px,94vw);padding:18px}.pmc.rcpp img{display:block;width:100%;max-width:880px;margin:0 auto;border:3px solid var(--ink);border-radius:12px;background:#fffcf4}.pmc.rcpp h3{text-align:center;margin:0 0 10px}
+.slides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin:16px 0}.slides.one{grid-template-columns:minmax(0,820px);justify-content:center}.ph.sl{margin:0}.ph.sl img{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:12px;background:#fff}.ph.sl figcaption{text-align:center;font:1.05rem var(--hand);margin-top:6px}.note{text-align:center;opacity:.75;font:1rem var(--body)}
+.nxp{position:absolute;z-index:3;display:grid;place-items:center;background:#fffaf0;border:2.5px solid var(--ink);border-radius:8px;box-shadow:0 3px 0 var(--ink);text-decoration:none;color:var(--ink);font:clamp(.6rem,1.45vw,1.25rem) var(--hand);text-align:center;line-height:1.1;transition:transform .15s}.nxp:hover{transform:translateY(-2px)}
+.cp .ph.sl img,.cp .hero>.ph.sl img{aspect-ratio:16/9;object-fit:contain;height:auto;border:3px solid var(--ink);border-radius:12px;background:#fff;box-shadow:0 4px 0 var(--ink)}.cp .hero>.ph.sl{max-width:100%}#p-pixel .card img[src^="mx-"]{object-fit:contain;background:#fff;aspect-ratio:16/9;border:3px solid var(--ink);border-radius:14px}.ph.sl img{loading:eager}
+.nxp{grid-template-columns:44% 1fr;align-items:center;gap:4px;padding:3px 6px 3px 3px;overflow:hidden;text-align:left}.nxp img{width:100%;height:100%;object-fit:cover;border-radius:5px;border:1.5px solid var(--ink)}.nxp span{font:clamp(.55rem,1.3vw,1.1rem) var(--hand);line-height:1}.nxp small{display:block;font-size:.8em;opacity:.7;margin-top:2px}
+.nxs{position:absolute;z-index:3;overflow:hidden;border-radius:4px;background:#fff}.nxs img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block;transition:transform .25s}.nxs:hover img{transform:scale(1.06)}
+
+#p-maxpro{--mr:#d3010a}
+.mx{max-width:1120px}
+.mxback{display:inline-flex;align-items:center;gap:10px;position:sticky;top:84px;z-index:20;margin:6px 0 18px;padding:6px 20px 6px 6px;background:#fffaf0;border:3px solid var(--ink);border-radius:999px;box-shadow:0 4px 0 var(--ink);text-decoration:none;color:var(--ink);font:clamp(1rem,2.4vw,1.35rem) var(--hand);transition:transform .15s}
+.mxback i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--mr);color:#fff;font:normal 2rem/1 var(--hand);padding-bottom:5px;border:2.5px solid var(--ink)}
+.mxback:hover{transform:translate(-3px,0)}
+.mxend .mxback{position:static;margin:0}
+.mxhero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(18px,4vw,48px);align-items:center;margin-bottom:clamp(36px,6vw,72px)}
+.mxh-t{text-align:left}.mxeye{font:1.1rem var(--hand);color:var(--mr);margin:0 0 6px;letter-spacing:.04em}
+#p-maxpro .mxhero h1{text-align:left;font-size:clamp(2rem,5.4vw,3.6rem);line-height:1.02;margin:0 0 14px}
+.mxlead{font:clamp(1.05rem,1.8vw,1.3rem)/1.55 var(--body);margin:0 0 16px}
+.mxmeta{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}.mxmeta li{background:#fffaf0;border:2.5px solid var(--ink);border-radius:14px;padding:6px 14px;font:1.1rem var(--hand)}.mxmeta small{display:block;font:.8rem var(--hand);opacity:.6}
+.mxh-i{position:relative;margin:0;display:grid;place-items:center}.mxh-i .blobx{position:absolute;inset:6% 4%;background:#fffaf0;border:3px solid var(--ink);border-radius:46% 54% 50% 50%/55% 45% 55% 45%;box-shadow:0 6px 0 var(--ink)}.mxh-i img{position:relative;width:100%;height:auto;max-width:430px;display:block}
+.mxcase{background:var(--ink);color:#fffaf0;border-radius:28px;padding:clamp(24px,5vw,52px);margin:0 0 clamp(36px,6vw,72px);box-shadow:0 8px 0 rgba(0,0,0,.25)}
+#p-maxpro .mxcase h2{color:#fffaf0;margin:0 0 8px}.mxsub{text-align:center;font:clamp(1rem,1.6vw,1.2rem)/1.5 var(--body);max-width:640px;margin:0 auto 24px}
+.mx3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.mx3 article{background:#fffaf0;color:var(--ink);border-radius:20px;padding:20px 20px 22px;text-align:left}
+.mx3 .n,.mxs-h .n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--mr);color:#fff;border:2.5px solid var(--ink);font:1.3rem var(--hand);margin-bottom:8px}
+.mx3 h3{margin:0 0 6px;font:1.45rem var(--hand)}.mx3 p{margin:0;font:1.02rem/1.55 var(--body)}
+.mxstat{display:flex;align-items:center;justify-content:center;gap:16px;margin:26px auto 0;max-width:640px;text-align:left}.mxstat b{font:clamp(3rem,8vw,4.8rem)/1 var(--hand);color:#ffc02b}.mxstat span{font:1.05rem/1.5 var(--body)}
+.mxs{margin:0 0 clamp(40px,7vw,84px)}.mxs-h{display:flex;flex-direction:column;align-items:center;margin-bottom:18px}
+#p-maxpro .mxs h2,#p-maxpro .mxend h2,#p-maxpro .mxcase h2{text-align:center;font-size:clamp(1.6rem,3.6vw,2.5rem);margin:0}
+.mxsp{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(18px,4vw,44px);align-items:center}.mxsp.rev .mxtxt{order:2}
+.mxtxt{text-align:left;font:clamp(1.05rem,1.7vw,1.2rem)/1.65 var(--body)}.mxtxt p{margin:0 0 14px}
+.mxchips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 14px}.mxchips li,.mxsw span{background:#fffaf0;border:2.5px solid var(--ink);border-radius:999px;padding:4px 14px;font:1.05rem var(--hand)}
+.mxfig,.mxt{margin:0}.mxi{background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink);overflow:hidden;display:grid;place-items:center}.mxi img{display:block;width:100%;height:auto}
+.mxfig figcaption{text-align:center;font:1.05rem var(--hand);margin-top:10px}
+.mxsteps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:8px}.mxsteps li{counter-increment:s;background:#fffaf0;border:2.5px solid var(--ink);border-radius:14px;padding:8px 14px 8px 52px;position:relative;font:1rem/1.35 var(--body)}.mxsteps li:before{content:counter(s);position:absolute;left:10px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:#ffc02b;border:2.5px solid var(--ink);display:grid;place-items:center;font:1.1rem var(--hand)}.mxsteps b{display:block;font:1.2rem var(--hand)}
+.mxmos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}.mxt figcaption{margin-top:10px;text-align:center}.mxt b{display:block;font:1.3rem var(--hand)}.mxt span{display:block;font:1rem/1.45 var(--body);opacity:.85}
+.mxt .mxi{background:#fdc432;padding:0;border-radius:20px}.mxt .mxi img{border-radius:12px}.mxt .mxi{aspect-ratio:4/3;height:auto}.mxt .mxi{position:relative}.mxt .mxi img{position:absolute;inset:0;height:100%;width:100%;object-fit:contain;border-radius:0}
+.mxsw{display:flex;flex-wrap:wrap;gap:10px}.mxsw span{display:inline-flex;align-items:center;gap:8px}.mxsw i{width:22px;height:22px;border-radius:50%;background:var(--c);border:2.5px solid var(--ink)}
+.mxgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mxgrid article{background:#fffaf0;border:2.5px solid var(--ink);border-radius:16px;padding:10px 14px}.mxgrid article:last-child{grid-column:1/-1}.mxgrid h3{margin:0 0 2px;font:1.25rem var(--hand)}.mxgrid p{margin:0;font:.98rem/1.45 var(--body)}
+.mxend{text-align:center;max-width:760px;margin:0 auto}.mxend p{font:clamp(1.15rem,2vw,1.4rem)/1.6 var(--body);margin:10px 0 24px}.mxbtns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center}
+@media(max-width:820px){.mxhero,.mxsp{grid-template-columns:1fr}.mxsp.rev .mxtxt{order:0}.mx3{grid-template-columns:1fr}.mxmos{grid-template-columns:1fr 1fr}.mxh-i{order:-1}.mxh-i img{max-width:300px}.mxback{top:72px}}
+@media(max-width:520px){.mxmos{grid-template-columns:1fr}.mxgrid{grid-template-columns:1fr}.mxt .mxi{aspect-ratio:4/3;max-height:none}}
+.nxp{grid-template-columns:42% 1fr;overflow:visible;background:#fffaf0;border-color:var(--ink)}.nxp .stk{position:relative;display:block;height:100%;width:100%;align-self:stretch;justify-self:stretch}.nxp .stk img{position:absolute;bottom:0;left:50%;width:62%;height:86%;object-fit:cover;border:2px solid var(--ink);border-radius:4px;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.35);transform-origin:50% 100%;transition:transform .3s}.nxp .stk img:nth-child(1){transform:translateX(-95%) rotate(-12deg)}.nxp .stk img:nth-child(2){transform:translateX(-50%) rotate(-1deg);z-index:2}.nxp .stk img:nth-child(3){transform:translateX(-5%) rotate(11deg)}
+.nxp:hover .stk img:nth-child(1){transform:translateX(-112%) translateY(-6%) rotate(-18deg)}.nxp:hover .stk img:nth-child(3){transform:translateX(12%) translateY(-6%) rotate(18deg)}.nxp:hover .stk img:nth-child(2){transform:translateX(-50%) translateY(-10%)}
+.nxp span{border-left:2.5px dashed rgba(0,0,0,.25);padding-left:7px}.nxp span small{color:var(--mr,#d3010a);opacity:1;font-size:.72em;margin-top:3px}
+.nxp em{position:absolute;top:-11px;right:-8px;background:#d3010a;color:#fff;font:normal clamp(.5rem,1vw,.85rem) var(--hand);padding:2px 7px;border:2px solid var(--ink);border-radius:999px;transform:rotate(8deg);animation:nxw 2.4s ease-in-out infinite}@keyframes nxw{50%{transform:rotate(-4deg) scale(1.08)}}@media(prefers-reduced-motion:reduce){.nxp em{animation:none}}
+.mxback{--mr:#d3010a;gap:0;padding:4px;font-size:clamp(.95rem,2vw,1.2rem);margin:6px 0 16px}.mxback i{width:34px;height:34px;font-size:1.8rem;padding-bottom:4px;background:#d3010a}
+.mxback span{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .35s ease,opacity .25s ease,margin .35s ease}
+.mxback:hover span,.mxback:focus-visible span{max-width:240px;opacity:1;margin:0 14px 0 10px}
+.mxend .mxback{gap:0}.mxend .mxback span{max-width:240px;opacity:1;margin:0 14px 0 10px}
+@media(hover:none){.mxback:active span{max-width:240px;opacity:1;margin:0 14px 0 10px}}
+.mxback{transition:transform .15s,opacity .25s}.mxback.gone{opacity:0;pointer-events:none;transform:translateY(-8px)}
+
+.mxtl{display:block;padding:16px 14px 14px;background:#fffaf0;text-align:left}
+.mxtl .tgh,.mxtl .tgr,.mxtl .tgc{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:center}.mxtl .tgw{display:grid;grid-template-columns:repeat(8,1fr)}.mxtl .tgw i{font:normal .8rem var(--hand);text-align:center;opacity:.6;border-left:1.5px dashed rgba(0,0,0,.2)}
+.mxtl .tgr{margin-top:8px}.mxtl .tgl b{display:block;font:1.15rem/1 var(--hand)}.mxtl .tgl small{display:block;font:.78rem/1.2 var(--hand);opacity:.65;margin-top:2px}
+.mxtl .tgt{display:grid;grid-template-columns:repeat(8,1fr);background:repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 1.5px,transparent 1.5px calc(100%/8));border-radius:10px;padding:3px 0}
+.mxtl .tgb{background:var(--c);border:2.5px solid var(--ink);border-radius:999px;padding:3px 10px;min-width:0;display:block;box-shadow:0 2px 0 var(--ink)}.mxtl .tgb em{font:normal .8rem/1.2 var(--hand);white-space:nowrap;color:#fff;display:block;text-shadow:0 1px 0 rgba(0,0,0,.35)}.mxtl .tgr:first-of-type .tgb em{color:var(--ink);text-shadow:none}
+.mxtl .tgc{margin-top:16px;padding-top:12px;border-top:2.5px dashed rgba(0,0,0,.2);align-items:end}.mxtl .tgbars{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;height:84px;align-items:end}.mxtl .tgbars span{height:var(--h);min-height:6px;background:#d3010a;border:2.5px solid var(--ink);border-radius:8px 8px 2px 2px;position:relative}.mxtl .tgbars b{position:absolute;top:-20px;left:0;right:0;text-align:center;font:.9rem var(--hand)}
+@media(max-width:520px){.mxtl .tgh,.mxtl .tgr,.mxtl .tgc{grid-template-columns:70px 1fr;gap:6px}.mxtl .tgl b{font-size:1rem}.mxtl .tgb em{font-size:.7rem}.mxtl{padding:12px 8px}}
+.mxh-i{background:#fff;border:3px solid var(--ink);border-radius:24px;box-shadow:0 6px 0 var(--ink);overflow:hidden;padding:0}.mxh-i img{max-width:none!important;width:100%;border-radius:0}
+.mxtl .tgh,.mxtl .tgr,.mxtl .tgc{grid-template-columns:104px minmax(0,1fr)!important}@media(max-width:520px){.mxtl .tgh,.mxtl .tgr,.mxtl .tgc{grid-template-columns:70px minmax(0,1fr)!important}}
+.mxi.mxtl{display:block!important;place-items:stretch}.mxtl>.tgh,.mxtl>.tgr,.mxtl>.tgc{width:100%}
+.mxh-i{background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important;border-radius:0!important}.mxh-i img{max-width:460px!important;width:100%;filter:drop-shadow(3px 0 0 #fffaf0) drop-shadow(-3px 0 0 #fffaf0) drop-shadow(0 3px 0 #fffaf0) drop-shadow(0 -3px 0 #fffaf0) drop-shadow(0 10px 12px rgba(60,35,10,.35))}
+.mxhero{grid-template-columns:1.25fr .75fr!important}.mxh-top{grid-column:1/-1;text-align:center}.mxh-top .mxeye{margin:0 0 6px}#p-maxpro .mxh-top h1{text-align:center!important;font-size:clamp(1.9rem,4.6vw,3.2rem);margin:0 0 4px}
+.mxhero{row-gap:clamp(14px,3vw,28px)}
+.mxh-i{display:grid!important;place-items:center!important;position:relative}.mxh-i .blob{position:absolute;inset:4% 2%;background:#fffaf0;border:3px solid var(--ink);border-radius:46% 54% 50% 50%/55% 45% 55% 45%;box-shadow:0 6px 0 var(--ink)}.mxh-i img{position:relative;max-width:300px!important;width:84%!important;filter:none!important;margin:0}
+@media(max-width:820px){.mxhero{grid-template-columns:1fr!important}.mxh-top{order:-2}.mxh-i{order:-1}.mxh-i img{max-width:230px!important}}
+.mxh-i{aspect-ratio:1/1;width:100%;max-width:340px;justify-self:center}.mxh-i .blob{inset:0}.mxh-i img{max-width:none!important;width:74%!important;max-height:84%;object-fit:contain;margin-top:6%}@media(max-width:820px){.mxh-i{max-width:270px}}
+.mxsp.mxcol{grid-template-columns:1fr!important}.mxsp.mxcol .mxtxt{order:0}.mxsp.mxcol .mxgrid{grid-template-columns:repeat(5,1fr)}.mxsp.mxcol .mxgrid article:last-child{grid-column:auto}.mxsp.mxcol .mxtxt>p{text-align:center;max-width:640px;margin:0 auto 14px}@media(max-width:900px){.mxsp.mxcol .mxgrid{grid-template-columns:1fr 1fr}.mxsp.mxcol .mxgrid article:last-child{grid-column:1/-1}}@media(max-width:520px){.mxsp.mxcol .mxgrid{grid-template-columns:1fr}}
+#p-mediums figure.room{background:url(room-mediums-wide.webp) center/100% 100% no-repeat;aspect-ratio:2150/1434;padding:0;position:relative;display:block}#p-mediums figure.room .stage{width:71.4%;position:absolute;left:14.3%;top:14.3%}#p-mediums figure.room .rhead{z-index:3}
+#p-mediums figure.room .stage>img:first-child{opacity:0}
+nav,nav.signs{border-bottom:0!important}.top{border-bottom:0!important}
 </style>
 
 <nav class="signs"><div class="in"><a class="logo" href="#street"><img src="logo-main.svg" alt="Samurai Bun Girl"></a>
@@ -338,10 +408,10 @@ h1{font-size:clamp(1.25rem,2.4vw,1.7rem);letter-spacing:.03em}
 <p class="bk"><a class="bkb" href="#street">&lsaquo; Back to the street</a></p></div></section>
 <section id="p-pixel" class="enter" style="--fl:#e6ac77" hidden><div class="in page">
 <figure class="room crop full"><div class="rhead"><span>My design work, hung on the wall. Point at a frame to open the project.</span></div><div class="stage"><img src="room-pixel.webp" width="1536" height="1024" alt="Pixel studio: SBG stands at a desk in front of a wall with two framed projects, an automotive trends study and a beverage coaster design">
-<a class="spot" href="#automotive" data-tip="Open: Automotive trends study" style="left:32.94%;top:12.30%;width:25.26%;height:28.12%" aria-label="Automotive trends study"><span>x</span></a><a class="spot" href="#coasters" data-tip="Open: Beverage coaster design" style="left:59.64%;top:12.89%;width:23.31%;height:25.00%" aria-label="Beverage coaster design"><span>x</span></a></div></figure>
+<a class="spot" href="#automotive" data-tip="Open: Automotive trends study" style="left:32.94%;top:12.30%;width:25.26%;height:28.12%" aria-label="Automotive trends study"><span>x</span></a><a class="spot" href="#coasters" data-tip="Open: Beverage coaster design" style="left:59.64%;top:12.89%;width:23.31%;height:25.00%" aria-label="Beverage coaster design"><span>x</span></a><a class="nxp" href="#maxpro" data-tip="Open: MaxPro branding and marketing" aria-label="MaxPro branding and marketing" style="left:34.9%;top:44.6%;width:13.7%;height:6.7%"><i class="stk"><img src="mp-comic.webp" alt=""><img src="mp-posters.webp" alt=""><img src="mp-mood.webp" alt=""></i><span>MaxPro<small>branding + social</small></span><em>NEW</em></a><a class="nxs" href="#maxpro" data-tip="Open: MaxPro branding and marketing" aria-label="MaxPro on the computer screen" style="left:40.6%;top:53%;width:13.4%;height:9.3%"><img src="mx-tab-site.webp" alt=""></a></div></figure>
 <h2 class="phead">Projects</h2>
 <div class="cards"><a class="card" href="#automotive"><img src="cover-automotive.webp" width="900" height="650" alt=""><b>Automotive trends</b><span>A study of current trends in the automotive world</span></a>
-<a class="card" href="#coasters"><img src="cp-hero.webp" width="900" height="1015" alt=""><b>Beverage coasters</b><span>Twelve punny coasters for tea, coffee and beer people</span></a></div>
+<a class="card" href="#coasters"><img src="cp-hero.webp" width="900" height="1015" alt=""><b>Beverage coasters</b><span>Twelve punny coasters for tea, coffee and beer people</span></a><a class="card" href="#maxpro"><img src="mx-cover.webp" width="1400" height="787" alt=""><b>MaxPro content marketing</b><span>A branding and marketing project: social media audit, content plan and UI suggestions</span></a></div>
 <p><a class="bigbtn" href="https://www.behance.net/madhurab" target="_blank" rel="noopener">See all projects on Behance</a></p><p class="bk"><a class="bkb" href="#street">&lsaquo; Back to the street</a></p></div></section>
 <section id="p-bhandarkars" class="enter" style="--fl:#f2dcae" hidden><div class="in page bhp">
 <div class="bhead abt"><div class="shop" role="img" aria-label="My home" style="aspect-ratio:284/349;background-size:908.64% auto;background-position:35.13% 67.37%"></div><div><p class="hi">Hi, I'm Madhura</p><h1>About me</h1><p class="lead">I'm the Samurai Bun Girl. Come on in, this is my home and the little things I love.</p><p class="bio">By day I design car interfaces (HMI), and the rest of the time I make things with my hands: crochet friends, paintings, ceramics, a few good meals, and the odd dive. This little street is where all of it lives. Draft text, I will write my own version soon.</p><div class="chips"><span>UX designer</span><span>Crochet</span><span>Painting</span><span>Ceramics</span><span>Cooking</span><span>Diving</span></div></div></div>
@@ -415,15 +485,15 @@ h1{font-size:clamp(1.25rem,2.4vw,1.7rem);letter-spacing:.03em}
 <div class="board"><h2>Say hello</h2><p><span class="todo">Placeholder: Instagram, email and city.</span></p></div>
 </div><p class="bk"><a class="bkb" href="#street">&lsaquo; Back to the street</a></p></div></section>
 
-<section id="p-automotive" hidden><div class="in page">
-<p class="crumb"><a href="#pixel">&larr; Back to the studio</a></p>
+<section id="p-automotive" style="background:#a9d2dc;min-height:calc(100vh - 78px)" hidden><div class="in page">
+<a class="mxback" href="#pixel" aria-label="Back to the studio"><i>&lsaquo;</i><span>Back to the studio</span></a>
 <h1>A study of current trends in the automotive world</h1>
 <figure class="room cover"><img src="cover-automotive.webp" width="900" height="650" alt="Illustration standing in for the cover: a red car on a road with a rising bar chart"></figure>
 <div class="grid"><div class="board"><h2>About this project</h2><p><span class="todo">Placeholder: add a short description of the study, your role and the tools you used.</span></p></div>
 <div class="board"><h2>See the full project</h2><p>Case study, images and process are on Behance.</p><p><a class="bigbtn" href="https://www.behance.net/gallery/199497223/A-study-of-current-trends-in-the-automotive-world" target="_blank" rel="noopener">Open on Behance</a></p></div></div>
 </div></section>
-<section id="p-coasters" hidden><div class="in page cp">
-<p class="crumb"><a href="#pixel">&larr; Back to the studio</a></p>
+<section id="p-coasters" style="background:#e8c19c;min-height:calc(100vh - 78px)" hidden><div class="in page cp">
+<a class="mxback" href="#pixel" aria-label="Back to the studio"><i>&lsaquo;</i><span>Back to the studio</span></a>
 <h1>Beverage themed coaster design</h1><p class="hand tagl">A product design project</p>
 <div class="hero"><figure class="ph"><img src="cp-hero.webp" width="900" height="1015" loading="lazy" alt="Four tea coasters, sureTEA, stabiliTEA, graviTEA and parTEA, on a woven rug with paper flowers"></figure>
 <div class="board"><h2>What are coasters?</h2><p>Coasters are little mats you put under your drink to keep your table clean and free from stains.</p>
@@ -444,15 +514,50 @@ h1{font-size:clamp(1.25rem,2.4vw,1.7rem);letter-spacing:.03em}
 <div class="trio"><figure class="ph"><img src="cp-pack1.webp" width="900" height="1200" loading="lazy" alt="Coasters wrapped in kraft paper and cotton twine with a round Samurai Bun Girl sticker"></figure><figure class="ph"><img src="cp-pack2.webp" width="900" height="1200" loading="lazy" alt="Two wrapped coaster sets seen from above, one with a cream sticker and one with a teal sticker"></figure><figure class="ph"><img src="cp-pack3.webp" width="900" height="1200" loading="lazy" alt="Wrapped coasters on a wooden table with a small figurine behind them"></figure></div></div>
 <p><a class="bigbtn" href="https://www.behance.net/gallery/199495631/Beverage-Themed-Coaster-Design" target="_blank" rel="noopener">Open on Behance</a></p><p class="bk"><a class="bkb" href="#street">&lsaquo; Back to the street</a></p>
 </div></section>
+<section id="p-maxpro" style="background:#eec7be;min-height:calc(100vh - 78px)" hidden><div class="in page mx">
+<a class="mxback" href="#pixel" aria-label="Back to the studio"><i>&lsaquo;</i><span>Back to the studio</span></a>
+<header class="mxhero"><div class="mxh-top"><p class="mxeye">Branding and marketing</p><h1>MaxPro: giving a fitness brand a voice</h1></div><div class="mxh-t">
+<p class="mxlead">A content marketing and branding proposal for MaxPro, a fitness equipment brand, made with the team at Horizon Creative. The idea is simple: people buy what they recognise, so the brand has to be seen, felt and remembered first.</p>
+<ul class="mxmeta"><li><small>For</small>MaxPro</li><li><small>With</small>Horizon Creative</li><li><small>Scope</small>Audit, content, branding</li></ul></div>
+<figure class="mxh-i"><span class="blob"></span><img src="mp-cover.webp" width="1100" height="1000" alt="Three illustrated people raising megaphones and social media icons, the cover of the MaxPro proposal"></figure></header>
+<section class="mxcase"><h2>Why branding and social media matter</h2><p class="mxsub">A great product is not enough if nobody notices it. Here is the case I made to the client.</p>
+<div class="mx3"><article><b class="n">1</b><h3>Be recognised</h3><p>A simple logo, a steady colour palette and a clear voice make a brand easy to spot in a crowded feed. When people recognise you, they trust you faster.</p></article>
+<article><b class="n">2</b><h3>Be where people scroll</h3><p>Your buyers already spend their day on Instagram and LinkedIn. Showing up there, with something worth stopping for, costs far less than waiting to be found.</p></article>
+<article><b class="n">3</b><h3>Be believable</h3><p>Real photos, real users and real testimonials turn a product page into a story. A steady look across every post tells people this brand is serious.</p></article></div>
+<p class="mxstat"><b>94%</b><span>more views for posts with good images, as noted in the proposal. A picture really is worth a thousand words.</span></p></section>
+<section class="mxs"><div class="mxs-h"><b class="n">1</b><h2>Audit: where does the brand stand?</h2></div>
+<div class="mxsp"><div class="mxtxt"><p>I started by studying MaxPro's Instagram and LinkedIn pages side by side. How often do they post, what gets a reaction, who is actually watching?</p><ul class="mxchips"><li>Performance</li><li>Content mix</li><li>Audience</li><li>Strengths and gaps</li></ul><p>Every page was scored and colour coded, so the gaps were easy to see and easy to fix.</p></div>
+<figure class="mxfig"><div class="mxi"><img src="mp-audit.webp" width="1400" height="560" alt="A colour coded audit sheet comparing Instagram performance, content and audience"></div><figcaption>The audit sheet, coded by theme</figcaption></figure></div></section>
+<section class="mxs"><div class="mxs-h"><b class="n">2</b><h2>Strategy: a plan we build together</h2></div>
+<div class="mxsp rev"><div class="mxtxt"><p>Branding is a team sport, so the process was shared with the client at every step.</p><ol class="mxsteps"><li><b>Gather</b>Requirements, the market and the audience</li><li><b>Analyse</b>Competitors and what makes MaxPro different</li><li><b>Design</b>The look, the tone and the content</li><li><b>Deliver</b>Post, listen and improve</li></ol></div>
+<figure class="mxfig"><div class="mxi mxtl" role="img" aria-label="Sample timeline: gather, analyse, design and deliver phases across eight weeks, with posts per week rising from zero to twelve"><div class="tgh"><i></i><div class="tgw"><i>W1</i><i>W2</i><i>W3</i><i>W4</i><i>W5</i><i>W6</i><i>W7</i><i>W8</i></div></div><div class="tgr"><div class="tgl"><b>Gather</b><small>Jan 5 to Jan 16</small></div><div class="tgt"><span class="tgb" style="grid-column:1 / span 2;--c:#ffc02b"><em>2 channels</em></span></div></div><div class="tgr"><div class="tgl"><b>Analyse</b><small>Jan 12 to Jan 23</small></div><div class="tgt"><span class="tgb" style="grid-column:2 / span 2;--c:#f08a5d"><em>3 personas</em></span></div></div><div class="tgr"><div class="tgl"><b>Design</b><small>Jan 19 to Feb 6</small></div><div class="tgt"><span class="tgb" style="grid-column:3 / span 3;--c:#d3010a"><em>24 ideas</em></span></div></div><div class="tgr"><div class="tgl"><b>Deliver</b><small>Feb 2 to Mar 2</small></div><div class="tgt"><span class="tgb" style="grid-column:5 / span 4;--c:#2b2b2b"><em>3 posts a week</em></span></div></div><div class="tgc"><div class="tgl"><b>Posts</b><small>planned per week</small></div><div class="tgbars"><span style="--h:0%"><b>0</b></span><span style="--h:16%"><b>2</b></span><span style="--h:33%"><b>4</b></span><span style="--h:50%"><b>6</b></span><span style="--h:66%"><b>8</b></span><span style="--h:75%"><b>9</b></span><span style="--h:83%"><b>10</b></span><span style="--h:100%"><b>12</b></span></div></div></div><figcaption>A sample project timeline (dates and numbers are illustrative)</figcaption></figure></div></section>
+<section class="mxs wide"><div class="mxs-h"><b class="n">3</b><h2>Content: one brand, many ways to show up</h2></div>
+<p class="mxsub">Different people like different things, so the plan mixes formats. Each one repeats the same look and voice.</p>
+<div class="mxmos">
+<figure class="mxt t1"><div class="mxi"><img src="mp-imgs.webp" width="916" height="842" alt="Product photos"></div><figcaption><b>Product photos</b><span>Gear in use, close up and honest.</span></figcaption></figure>
+<figure class="mxt t2"><div class="mxi"><img src="mp-posters.webp" width="807" height="819" alt="Posters"></div><figcaption><b>Posters</b><span>Bold offers and motivation that stop the scroll.</span></figcaption></figure>
+<figure class="mxt t3"><div class="mxi"><img src="mp-video.webp" width="461" height="840" alt="Videos and GIFs"></div><figcaption><b>Videos and GIFs</b><span>Short, human stories, made for the phone.</span></figcaption></figure>
+<figure class="mxt t4"><div class="mxi"><img src="mp-blogs.webp" width="1019" height="642" alt="Blogs"></div><figcaption><b>Blogs</b><span>Useful reading that builds trust and search reach.</span></figcaption></figure>
+<figure class="mxt t5"><div class="mxi"><img src="mp-pod.webp" width="968" height="733" alt="Podcasts and events"></div><figcaption><b>Podcasts and events</b><span>A way to build a community, not just a customer list.</span></figcaption></figure>
+<figure class="mxt t6"><div class="mxi"><img src="mp-comic.webp" width="782" height="785" alt="Comics and illustrations"></div><figcaption><b>Comics and illustrations</b><span>Light, funny and easy to share.</span></figcaption></figure>
+</div></section>
+<section class="mxs"><div class="mxs-h"><b class="n">4</b><h2>The look: bold, strong, energetic</h2></div>
+<div class="mxsp"><div class="mxtxt"><p>The mood board set the direction: red and black, sharp lines and equipment as the hero. It feels like a gym floor, strong and focused, and it can carry through every post, banner and page.</p><div class="mxsw"><span style="--c:#d3010a"><i></i>Power red</span><span style="--c:#2b2b2b"><i></i>Iron black</span><span style="--c:#6b6f73"><i></i>Steel grey</span><span style="--c:#ffffff"><i></i>Clean white</span></div></div>
+<figure class="mxfig"><div class="mxi"><img src="mp-mood.webp" width="1100" height="743" alt="Mood board of red and black gym equipment with the MaxPro logo"></div><figcaption>The MaxPro mood board</figcaption></figure></div></section>
+<section class="mxs"><div class="mxs-h"><b class="n">5</b><h2>Branding and UI: make it easy to love</h2></div>
+<div class="mxsp rev mxcol"><div class="mxtxt"><p>The same brand then has to work on the website. The suggestions are simple on purpose.</p><div class="mxgrid"><article><h3>Logo</h3><p>Keep it simple and let it reflect who the brand is.</p></article><article><h3>Landing page</h3><p>Product first, on a clean background, with a clear way in.</p></article><article><h3>Menu</h3><p>Easy to read and easy to browse, so nobody gets lost.</p></article><article><h3>Icons and images</h3><p>Clear and consistent, so people understand at a glance.</p></article><article><h3>Tabs and featured</h3><p>Products sorted by category, with best sellers up front.</p></article></div></div>
+<figure class="mxfig"><div class="mxi"><img src="mp-explore.webp" width="1600" height="1180" alt="Brand exploration board for MaxPro: logo directions, three colour schemes, typography, icons, buttons and social post layouts"></div><figcaption>Round one of brand explorations: logo, colour, type, icons and posts</figcaption></figure></div></section>
+<section class="mxend"><h2>The takeaway</h2><p>Strong branding makes a business memorable. Steady social media makes it visible. Together they turn a good product into a brand people ask for by name.</p><div class="mxbtns"><a class="mxback" href="#pixel" aria-label="Back to the studio"><i>&lsaquo;</i><span>Back to the studio</span></a><a class="bkb" href="#street">&lsaquo; Back to the street</a></div></section>
+</div></section>
 </main>
 
 <script>
-const $=id=>document.getElementById(id), pages=['street','cafe','pixel','bhandarkars','hooked','mediums','marukatte','friends','adopt','about','automotive','coasters','cart'], hooked=['hooked','friends','adopt','about'];
+const $=id=>document.getElementById(id), pages=['street','cafe','pixel','bhandarkars','hooked','mediums','marukatte','friends','adopt','about','automotive','coasters','maxpro','cart'], hooked=['hooked','friends','adopt','about'];
 for(let i=1;i<=9;i++)$('crates').insertAdjacentHTML('beforeend',`<a class="crate" href="#adopt" data-n="${i}" data-tip="Adopt this friend"><p>Coming soon</p></a>`);
 function show(){const h=location.hash.slice(1),cur=pages.includes(h)?h:'street';
 
-pages.forEach(p=>$('p-'+p).hidden=p!==cur);{const L={pixel:'logo-pixel.svg',automotive:'logo-pixel.svg',coasters:'logo-pixel.svg',mediums:'logo-mediums.svg',hooked:'logo-hooked.svg',friends:'logo-hooked.svg',adopt:'logo-hooked.svg',about:'logo-hooked.svg'},im=document.querySelector('.logo img'),f=L[cur]||'logo-main.svg';if(im.getAttribute('src')!==f){im.src=f;im.alt=f==='logo-main.svg'?'Samurai Bun Girl':cur}}$('bag').hidden=cur!=='marukatte';
-document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+cur||(hooked.includes(cur)&&a.hash==='#hooked')||((cur==='automotive'||cur==='coasters')&&a.hash==='#pixel')||(cur==='cart'&&a.hash==='#marukatte')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+pages.forEach(p=>$('p-'+p).hidden=p!==cur);{const NC={"street": "#70c9e4", "cafe": "#fff5dd", "pixel": "#c0deea", "bhandarkars": "#f2dcae", "hooked": "#73cce7", "mediums": "#fde9c9", "marukatte": "#f4ead2", "friends": "#73cce7", "adopt": "#73cce7", "about": "#73cce7", "automotive": "#a9d2dc", "coasters": "#e8c19c", "maxpro": "#eec7be", "cart": "#dcd655"};document.documentElement.style.setProperty('--navc',NC[cur]||'#8bd5ea')}{const L={pixel:'logo-pixel.svg',automotive:'logo-pixel.svg',coasters:'logo-pixel.svg',maxpro:'logo-pixel.svg',mediums:'logo-mediums.svg',hooked:'logo-hooked.svg',friends:'logo-hooked.svg',adopt:'logo-hooked.svg',about:'logo-hooked.svg'},im=document.querySelector('.logo img'),f=L[cur]||'logo-main.svg';if(im.getAttribute('src')!==f){im.src=f;im.alt=f==='logo-main.svg'?'Samurai Bun Girl':cur}}$('bag').hidden=cur!=='marukatte';
+document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+cur||(hooked.includes(cur)&&a.hash==='#hooked')||((cur==='automotive'||cur==='coasters'||cur==='maxpro')&&a.hash==='#pixel')||(cur==='cart'&&a.hash==='#marukatte')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 scrollTo(0,0);const cu=document.querySelector('.tabs a[aria-current]');if(cu)cu.scrollIntoView({inline:'center',block:'nearest'})}
 addEventListener('hashchange',show);show();
 const road=$('road'), walkBox=road.parentNode, first=road.firstElementChild;
@@ -588,6 +693,6 @@ $('oout').textContent=`Hi! I'd like to order:\n${ids.map(k=>`${bagQ[k]} x ${getP
 $('ocp').onclick=()=>navigator.clipboard.writeText($('oout').textContent).then(()=>$('ocp').textContent='Copied',()=>{getSelection().selectAllChildren($('oout'));$('ocp').textContent='Selected, copy it now'});
 drawBag();
 </script>
-
+<script>(function(){var e=document.querySelector('#p-maxpro .mxend .mxback'),t=document.querySelector('#p-maxpro .mxhero').previousElementSibling;if(!e||!t||!('IntersectionObserver' in window))return;new IntersectionObserver(function(a){t.classList.toggle('gone',a[0].isIntersecting)},{threshold:.2}).observe(e)})()</script>
 
 </body></html>
